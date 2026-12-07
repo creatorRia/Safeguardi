@@ -1,0 +1,192 @@
+/*
+ * 디자인 토큰
+ * ------------------------------------------------------------
+ * 두 층으로 나눈다.
+ *   1) primitive : 시안의 원색 팔레트 그대로 (--palette-*)
+ *      → 테마와 무관. 한 번만 정의.
+ *   2) semantic  : 용도 이름 (--color-bg, --color-text …)
+ *      → 컴포넌트는 이것만 쓴다. 테마가 바뀌면 이 값만 바뀐다.
+ *
+ * 테마 전환 규칙
+ *   - 기본: 라이트
+ *   - OS가 다크이고 사용자가 라이트를 고르지 않았으면: 다크
+ *   - <html data-theme="dark"> : 강제 다크
+ *   - <html data-theme="light">: 강제 라이트
+ *
+ * TODO(2단계): 모든 TODO 값은 시안(Figma) 값으로 채운다. 추측 금지.
+ *   → 출처는 docs/design-tokens.md 에 기록
+ */
+
+/* ============================================================
+ * 1. Primitive (테마 무관)
+ * ============================================================ */
+:root {
+  /* ---- 색상 팔레트 ---- */
+  /* TODO: 브랜드 그린 계열 (히어로 그라데이션 포함) */
+  --palette-green-500: initial; /* TODO */
+  --palette-green-700: initial; /* TODO */
+  /* TODO: 회색 계열 (배경, 본문, 테두리) */
+  --palette-gray-0: #fff; /* TODO: 시안 흰색 확인 */
+  --palette-gray-900: #000; /* TODO: 시안 검정 확인 */
+
+  /* ---- 폰트 ---- */
+  /*
+   * 영문 시안 폰트를 앞에, Pretendard를 뒤에 둔다.
+   * 영문 폰트에 한글 글리프가 없으므로 영문은 시안 폰트, 한글은 Pretendard로 자동 분리된다.
+   */
+  --font-en: 'TODO-EnglishFont'; /* TODO: 시안 영문 폰트명 */
+  --font-ko: 'Pretendard Variable', Pretendard;
+  --font-fallback:
+    -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR',
+    'Malgun Gothic', sans-serif;
+  --font-sans: var(--font-en), var(--font-ko), var(--font-fallback);
+
+  /* ---- 글자 굵기 ---- */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ---- 글자 크기 (rem 기준 16px) ---- */
+  /* TODO: 시안 Typography 스타일 → 모바일/데스크톱 값 */
+  --font-size-xs: 0.75rem; /* TODO */
+  --font-size-sm: 0.875rem; /* TODO */
+  --font-size-md: 1rem; /* TODO */
+  --font-size-lg: 1.125rem; /* TODO */
+  --font-size-xl: 1.25rem; /* TODO */
+  --font-size-2xl: 1.5rem; /* TODO */
+  --font-size-3xl: 2rem; /* TODO */
+  --font-size-4xl: 3rem; /* TODO: 히어로 제목 */
+
+  /* ---- 줄 간격 ---- */
+  /* 한글은 영문보다 글자가 빽빽해 보여서 본문은 1.6 전후가 읽기 편하다 (시안 값 우선) */
+  --line-height-tight: 1.2; /* TODO: 제목 */
+  --line-height-snug: 1.4; /* TODO */
+  --line-height-normal: 1.6; /* TODO: 본문 */
+
+  /* ---- 자간 ---- */
+  --letter-spacing-tight: -0.02em; /* TODO */
+  --letter-spacing-normal: 0;
+
+  /* ---- 간격 (4px 단위 스케일) ---- */
+  /* TODO: 시안 간격 체계 확인 후 조정 */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-10: 2.5rem; /* 40px */
+  --space-12: 3rem; /* 48px */
+  --space-16: 4rem; /* 64px */
+  --space-20: 5rem; /* 80px */
+  --space-24: 6rem; /* 96px */
+
+  /* ---- 모서리 반경 ---- */
+  --radius-sm: initial; /* TODO */
+  --radius-md: initial; /* TODO */
+  --radius-lg: initial; /* TODO */
+  --radius-full: 9999px;
+
+  /* ---- 레이아웃 ---- */
+  --container-max: initial; /* TODO: 시안 콘텐츠 최대 폭 (예: 1200px?) */
+  --container-gutter: var(--space-4); /* TODO: 모바일 좌우 여백 */
+  --header-height: initial; /* TODO */
+
+  /* ---- 브레이크포인트 (참고용) ----
+   * CSS 변수는 @media 조건 안에서 쓸 수 없다. 아래 값은 문서/JS 참고용이고,
+   * 실제 미디어 쿼리에는 같은 숫자를 직접 적는다. (값을 바꾸면 전체 검색으로 함께 수정)
+   *   md : 768px  → 태블릿 (시안 없음, 직접 처리)
+   *   lg : 1024px → 작은 데스크톱
+   *   xl : 1280px → 데스크톱 시안 기준 폭 근처
+   * TODO: 시안 프레임 폭(데스크톱/모바일) 확인 후 확정
+   */
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+
+  /* ---- 움직임 ---- */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---- 쌓임 순서 ---- */
+  --z-header: 100;
+  --z-overlay: 200;
+}
+
+/* ============================================================
+ * 2. Semantic - 라이트 (기본값)
+ * ============================================================ */
+:root {
+  color-scheme: light;
+
+  --color-bg: var(--palette-gray-0); /* TODO */
+  --color-bg-subtle: initial; /* TODO: 섹션 구분 배경 */
+  --color-surface: initial; /* TODO: 카드, 표 배경 */
+  --color-text: var(--palette-gray-900); /* TODO */
+  --color-text-muted: initial; /* TODO: 보조 텍스트 (AA 4.5:1 확인) */
+  --color-border: initial; /* TODO */
+  --color-primary: var(--palette-green-500); /* TODO */
+  --color-primary-hover: var(--palette-green-700); /* TODO */
+  --color-on-primary: initial; /* TODO: 초록 버튼 위 글자색 */
+  --color-focus-ring: initial; /* TODO: 배경 대비 3:1 이상 */
+
+  --gradient-hero: initial; /* TODO: 히어로 초록 그라데이션 */
+
+  --shadow-sm: initial; /* TODO */
+  --shadow-md: initial; /* TODO */
+  --shadow-lg: initial; /* TODO: 대시보드 이미지 그림자 */
+}
+
+/* ============================================================
+ * 3. Semantic - 다크
+ *    같은 내용을 두 번 쓰는 이유:
+ *    (a) OS 설정이 다크일 때 (사용자가 라이트를 강제하지 않은 경우)
+ *    (b) 사용자가 data-theme="dark"로 강제한 경우
+ *    두 블록의 내용은 반드시 동일하게 유지한다.
+ * ============================================================ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --color-bg: initial; /* TODO */
+    --color-bg-subtle: initial; /* TODO */
+    --color-surface: initial; /* TODO */
+    --color-text: initial; /* TODO */
+    --color-text-muted: initial; /* TODO */
+    --color-border: initial; /* TODO */
+    --color-primary: initial; /* TODO */
+    --color-primary-hover: initial; /* TODO */
+    --color-on-primary: initial; /* TODO */
+    --color-focus-ring: initial; /* TODO */
+
+    --gradient-hero: initial; /* TODO */
+
+    --shadow-sm: initial; /* TODO */
+    --shadow-md: initial; /* TODO */
+    --shadow-lg: initial; /* TODO */
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: initial; /* TODO */
+  --color-bg-subtle: initial; /* TODO */
+  --color-surface: initial; /* TODO */
+  --color-text: initial; /* TODO */
+  --color-text-muted: initial; /* TODO */
+  --color-border: initial; /* TODO */
+  --color-primary: initial; /* TODO */
+  --color-primary-hover: initial; /* TODO */
+  --color-on-primary: initial; /* TODO */
+  --color-focus-ring: initial; /* TODO */
+
+  --gradient-hero: initial; /* TODO */
+
+  --shadow-sm: initial; /* TODO */
+  --shadow-md: initial; /* TODO */
+  --shadow-lg: initial; /* TODO */
+}

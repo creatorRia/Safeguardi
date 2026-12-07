@@ -1,0 +1,26 @@
+/*
+ * 스타일 진입점
+ * - @layer 순서가 곧 우선순위다. 뒤에 선언된 레이어가 이긴다.
+ *   (선택자 구체성 싸움 없이 "컴포넌트가 base를 덮는다"를 보장)
+ * - Vite가 빌드할 때 @import를 한 파일로 합쳐 준다.
+ */
+@layer reset, tokens, base, layout, components, utilities;
+
+@import './reset.css' layer(reset);
+@import './tokens.css' layer(tokens);
+@import './base.css' layer(base);
+
+/* layout */
+@import './layout/container.css' layer(layout);
+
+/* components: 섹션 작업 때 하나씩 추가 (BEM 블록 1개 = 파일 1개)
+@import './components/announcement.css' layer(components);
+@import './components/site-header.css' layer(components);
+@import './components/hero.css' layer(components);
+@import './components/feature.css' layer(components);
+@import './components/partners.css' layer(components);
+@import './components/pricing.css' layer(components);
+@import './components/site-footer.css' layer(components);
+*/
+
+@import './utilities.css' layer(utilities);

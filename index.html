@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Safeguardi</title>
+    <meta name="description" content="" />
+    <!-- TODO: favicon (public/icons/에 직접 내보낸 파일로 교체) -->
+    <!-- <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" /> -->
+
+    <!-- 사용자가 저장한 테마를 CSS보다 먼저 적용해 다크 모드 깜빡임을 막는다 -->
+    <script>
+      try {
+        var t = localStorage.getItem('safeguardi-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+
+    <!-- 폰트: 한글 Pretendard (다이내믹 서브셋, 필요한 글자만 내려받음) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <!-- TODO: 영문 시안 폰트 (폰트명 확인 후 추가) -->
+
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문 바로가기</a>
+
+    <!-- 상단 배너: 공지성 띠. 랜드마크로 만들지 않고 일반 div로 둔다 -->
+    <div class="announcement"></div>
+
+    <header class="site-header">
+      <div class="site-header__inner container">
+        <!-- 로고 (홈 링크) -->
+        <!-- <nav class="site-header__nav" aria-label="주 메뉴"></nav> -->
+        <!-- 로그인 / CTA 버튼 영역 -->
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- 히어로: 페이지 유일한 h1 + 초록 그라데이션 + 대시보드 화면 -->
+      <section class="hero" id="hero">
+        <div class="hero__inner container"></div>
+      </section>
+
+      <!-- 기능 소개 1: h2 -->
+      <section class="feature" id="feature-1">
+        <div class="feature__inner container"></div>
+      </section>
+
+      <!-- 기능 소개 2: h2 (레이아웃 반전 여부는 시안 확인 후 modifier로 처리) -->
+      <section class="feature" id="feature-2">
+        <div class="feature__inner container"></div>
+      </section>
+
+      <!-- 신뢰 기업 로고: h2 (시안에 제목이 없으면 sr-only 제목) + 로고 목록 ul -->
+      <section class="partners" id="partners">
+        <div class="partners__inner container"></div>
+      </section>
+
+      <!-- 요금제 비교: h2 + <table> (caption, thead/th scope 사용) -->
+      <section class="pricing" id="pricing">
+        <div class="pricing__inner container"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner container"></div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

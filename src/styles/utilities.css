@@ -1,0 +1,32 @@
+/*
+ * utilities: 어디서나 쓰는 한 가지 목적의 클래스. 가장 마지막 레이어라 항상 이긴다.
+ */
+
+/* 화면에는 안 보이고 스크린 리더는 읽는 텍스트 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 본문 바로가기: 평소엔 숨어 있다가 Tab으로 포커스되면 나타난다 */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: calc(var(--z-overlay) + 1);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-bg, Canvas);
+  color: var(--color-text, CanvasText);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}

@@ -1,0 +1,74 @@
+# Safeguardi — SaaS 랜딩페이지 퍼블리싱
+
+Figma 시안을 HTML / CSS / 바닐라 JS로 퍼블리싱한 포트폴리오 작업입니다.
+데스크톱·모바일 시안을 기준으로 태블릿 등 중간 화면까지 반응형으로 구현하고,
+라이트/다크 테마와 웹 접근성(키보드 조작, 명도 대비 AA, 시맨틱 마크업)을 함께 다뤘습니다.
+
+> 작업 진행 중입니다.
+
+## 디자인 출처
+
+- 시안: **UI/UX Project - SafeguardI SAAS Landing Page Design** (Figma Community)
+  https://www.figma.com/design/iolBGGQC7PvhVKD7CKtLuD/
+- 디자이너: TODO (Figma Community 페이지의 작성자 이름과 프로필 링크)
+- 이 저장소는 퍼블리싱(코드 구현) 연습·포트폴리오 목적이며, 디자인의 저작권은 원작자에게 있습니다.
+  시안의 라이선스에 따라 디자인 재판매나 유료 디지털 상품 제작에는 사용하지 않습니다.
+
+## 구현 범위
+
+| 섹션           | 내용                                |
+| -------------- | ----------------------------------- |
+| 상단 배너      | 공지 띠                             |
+| 헤더           | 로고, 주 메뉴, CTA                  |
+| 히어로         | 초록 그라데이션 배경, 대시보드 화면 |
+| 기능 소개 ×2   | 이미지 + 설명                       |
+| 신뢰 기업 로고 | 로고 목록                           |
+| 요금제 비교표  | 시맨틱 `<table>`                    |
+| 푸터           | 링크, 저작권                        |
+
+## 기술 스택
+
+- HTML5, CSS3(커스텀 프로퍼티, Cascade Layers), Vanilla JS(ES Modules)
+- Vite — 개발 서버와 정적 빌드
+- Prettier — 코드 포맷
+- 폰트: Pretendard(한글) + 시안 영문 폰트
+
+## 실행 방법
+
+Node.js 20 이상이 필요합니다.
+
+```bash
+npm install      # 의존성 설치
+npm run dev      # 개발 서버 (http://localhost:5173)
+npm run build    # dist/ 에 정적 파일 생성
+npm run preview  # 빌드 결과 미리보기
+npm run format   # Prettier로 코드 정리
+```
+
+## 폴더 구조
+
+```
+index.html
+src/
+  main.js            스크립트 진입점
+  scripts/           기능별 JS
+  styles/
+    main.css         @layer 순서 + @import
+    reset.css        브라우저 기본값 초기화
+    tokens.css       디자인 토큰 (라이트/다크)
+    base.css         태그 기본 스타일
+    layout/          배치 (container 등)
+    components/      BEM 블록별 스타일
+    utilities.css    sr-only, skip-link
+public/              이미지, 아이콘, 폰트
+docs/                시안에서 추출한 토큰·섹션 스펙 기록
+```
+
+## 구현 원칙
+
+- **반응형**: 모바일 우선. 768px / 1024px / 1280px 기준점
+- **테마**: OS 설정(`prefers-color-scheme`)을 따르고, `data-theme`으로 직접 전환 가능
+- **CSS 구조**: 디자인 토큰(커스텀 프로퍼티) + BEM 클래스 + `@layer`로 우선순위 관리
+- **접근성**: 시맨틱 랜드마크, 제목 순서, 본문 바로가기, `:focus-visible`, 명도 대비 AA
+- **한글 대응**: `word-break: keep-all`, 읽기 편한 줄 간격
+- **이미지**: WebP, `loading="lazy"`, 크기 속성으로 레이아웃 흔들림 방지
