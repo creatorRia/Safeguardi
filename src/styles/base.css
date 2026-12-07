@@ -9,10 +9,10 @@ html {
 }
 
 body {
-  font-family: var(--font-sans);
-  font-size: var(--font-size-md);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
   font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-normal);
+  line-height: var(--text-base-line);
   color: var(--color-text, CanvasText);
   background-color: var(--color-bg, Canvas);
 
@@ -21,12 +21,12 @@ body {
   overflow-wrap: break-word;
 }
 
+/* 시안: 20px 이상 제목은 SF Pro Display. 크기·줄 높이는 각 컴포넌트에서 --text-* 토큰으로 지정 */
 h1,
 h2,
 h3,
 h4 {
-  line-height: var(--line-height-tight);
-  letter-spacing: var(--letter-spacing-tight);
+  font-family: var(--font-heading);
 }
 
 /* 키보드로 이동할 때만 포커스 링을 보여준다 (마우스 클릭에는 안 보임) */

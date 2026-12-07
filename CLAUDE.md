@@ -15,7 +15,10 @@
 
 - HTML / CSS / 바닐라 JS. 프레임워크·CSS 전처리기 쓰지 않음
 - Vite(vanilla)로 개발 서버와 빌드. 결과물은 `dist/` 정적 파일
-- 폰트: 영문은 시안 폰트, 한글은 Pretendard (텍스트는 나중에 한글로 교체 예정)
+- 폰트 (텍스트는 나중에 한글로 교체 예정)
+  - 본문(12~18px): Inter (Google Fonts) / 제목(20px~): SF Pro Display / 한글: Pretendard
+  - SF Pro Display는 라이선스상 웹폰트로 배포하지 않는다. 기기에 설치된 경우에만 쓰고(맥·iOS),
+    없으면 Inter로 대체된다 (사용자 결정). 폰트 파일을 public/fonts에 넣지 말 것.
 - Prettier로 포맷 (`npm run format`), git으로 버전 관리
 
 ## 폴더 구조
@@ -31,7 +34,8 @@ src/styles/base.css        태그 기본 스타일 (클래스 없음)
 src/styles/layout/         .container 등 배치 전용
 src/styles/components/     BEM 블록 1개 = 파일 1개
 src/styles/utilities.css   .sr-only, .skip-link 등
-public/images|icons|fonts  직접 내보낸 에셋 (가공 없이 그대로 복사됨)
+src/assets/icons/          아이콘 SVG (사용자가 내보냄, CSS에서 상대 경로로 사용)
+public/images|fonts        직접 내보낸 에셋 (가공 없이 그대로 복사됨)
 docs/design-tokens.md      시안에서 뽑은 토큰 기록
 docs/sections/<섹션>.md    섹션별 레이아웃·크기·간격·텍스트 기록
 ```
@@ -44,7 +48,11 @@ docs/sections/<섹션>.md    섹션별 레이아웃·크기·간격·텍스트 �
 - **테마**: 기본 라이트 → OS 다크면 다크 → `<html data-theme="light|dark">`가 있으면 그 값이 최우선.
   다크 값은 tokens.css의 두 블록(`@media` 안, `[data-theme='dark']`)에 **똑같이** 적는다.
 - **반응형**: 모바일 우선. 기본 스타일 = 모바일, 넓은 화면은 `min-width`로 덮어쓴다.
-  - 768px(md, 태블릿 — 시안 없음, 직접 처리) / 1024px(lg) / 1280px(xl)
+  - 기준점은 시안 Grid 가이드(Mobile / Tablet / Desktop)를 따른다 (사용자 결정):
+    - 0~767px **Mobile** (4컬럼, 좌우 24px) / 768~1023px **Tablet** (6컬럼, 좌우 30px) /
+      1024px~ **Desktop** (12컬럼, 콘텐츠 최대 1284px)
+  - 태블릿 화면 시안은 없다. 섹션마다 데스크톱·모바일 중 무엇을 따를지는 `docs/responsive.md`의 표를 따른다.
+  - 표에 없는 경우나 깨지는 곳이 있으면 기준점을 추가하기 전에 사용자에게 묻는다.
   - CSS 변수는 미디어 쿼리에 못 쓰므로 숫자를 직접 적는다. 값 변경 시 전체 검색으로 함께 수정.
   - 320px부터 1920px까지 가로 스크롤 없이 깨지지 않아야 한다.
 - **단위**: 글자 크기·간격은 rem, 테두리는 px.
@@ -66,13 +74,17 @@ docs/sections/<섹션>.md    섹션별 레이아웃·크기·간격·텍스트 �
 - 이미지: 의미 있는 이미지는 alt 작성, 장식 이미지는 `alt=""`
 - 명도 대비 AA: 본문 4.5:1, 큰 글자·UI 요소 3:1
 - 요금제는 시맨틱 `<table>`: `caption`, `thead`, `th scope="col|row"` 사용
+  - 767px 이하는 플랜별 카드 `<ul>`로 따로 마크업하고, 안 쓰는 쪽은 `display: none` (A안, 사용자 결정)
+  - 요금 정보를 고칠 때는 표와 카드 두 곳을 함께 고친다
+  - ✓ 칸은 `.sr-only` "포함", 빈 칸은 "미포함". `<th>` 안에 제목 태그(h3 등) 금지
 - 본문 바로가기 링크(`.skip-link`) 유지
 
 ## 이미지
 
 - WebP 우선(필요하면 `<picture>`로 대체 포맷), `width`/`height` 속성으로 자리 확보
 - 첫 화면 밖 이미지는 `loading="lazy" decoding="async"`, 히어로 이미지는 lazy 금지
-- 에셋은 사용자가 Figma에서 직접 내보내서 `public/`에 넣는다
+- 에셋은 사용자가 Figma에서 직접 내보낸다. 아이콘은 `src/assets/icons/`, 그 밖의 이미지는 `public/images/`
+  - 아이콘은 `.icon--이름` 클래스(CSS mask)로 쓰고 색은 글자색을 따른다 (`components/icon.css`)
 
 ## 작업 방식
 
@@ -84,7 +96,8 @@ docs/sections/<섹션>.md    섹션별 레이아웃·크기·간격·텍스트 �
 
 ## Figma MCP 사용 규칙 (호출 횟수 제한 있음, 아껴 쓸 것)
 
-- 시안 파일: (사용자 계정으로 복사한 Safeguardi 파일 링크 — 미정)
+- 시안 파일 (사용자 계정 복사본): https://www.figma.com/design/idR5P0xN27rarWJkZitfMk/
+  (fileKey `idR5P0xN27rarWJkZitfMk`)
 - MCP 호출 전에 무엇을 몇 번 호출할지 먼저 알리고 승인을 받는다.
 - 같은 노드를 두 번 읽지 않는다. 읽은 결과는 반드시 파일로 저장하고 이후엔 그 파일을 참고한다.
   - `docs/design-tokens.md`: 색상, 폰트, 간격, 반경, 그림자 (라이트/다크 모두)
@@ -94,4 +107,4 @@ docs/sections/<섹션>.md    섹션별 레이아웃·크기·간격·텍스트 �
   2. 섹션 작업: 데스크톱 라이트 프레임에서 섹션 단위로 한 번씩만 읽기
      (모바일·다크는 꼭 필요한 섹션만)
 - 한도에 걸리면 멈추고 알린다. 그다음부터는 사용자가 주는 캡처로 진행.
-- 이미지·아이콘 에셋은 MCP로 받지 않는다 (사용자가 직접 내보내서 `public/`에 넣음).
+- 이미지·아이콘 에셋은 MCP로 받지 않는다 (사용자가 직접 내보냄: 아이콘 `src/assets/icons/`, 이미지 `public/images/`).

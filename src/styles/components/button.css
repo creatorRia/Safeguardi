@@ -1,0 +1,49 @@
+/*
+ * button: 시안 Components의 --button-primary, --button-light
+ * 출처: docs/sections/site-header.md
+ * <a>와 <button> 어느 쪽에 붙여도 같은 모양이 되게 만든다.
+ */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-10);
+  min-height: 2.625rem; /* 42px */
+  /* Figma는 테두리를 안쪽에 그린다(시안 안쪽 여백 10/20에 테두리 포함).
+     CSS는 테두리를 여백 바깥에 더하므로 테두리 두께만큼 여백을 빼서 42px을 맞춘다. */
+  --button-border: 1.5px;
+  padding: calc(var(--space-10) - var(--button-border)) calc(var(--space-20) - var(--button-border));
+  border: var(--button-border) solid transparent;
+  border-radius: var(--radius-4);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--text-sm-line);
+  white-space: nowrap;
+  text-align: center;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+/* 주 버튼: 초록 배경 (Try a demo) */
+.button--primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* 시안에 hover 상태가 없어 직접 정함: 한 단계 진한 초록 (글자 대비 유지) */
+.button--primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* 어두운 배경 위 테두리 버튼 (Request) */
+.button--outline-light {
+  border-color: var(--color-on-hero-subtle);
+  color: var(--color-on-hero-subtle);
+}
+
+.button--outline-light:hover {
+  background-color: var(--color-on-hero-hover);
+}

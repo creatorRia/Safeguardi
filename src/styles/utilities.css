@@ -18,10 +18,10 @@
 /* 본문 바로가기: 평소엔 숨어 있다가 Tab으로 포커스되면 나타난다 */
 .skip-link {
   position: absolute;
-  top: var(--space-2);
-  left: var(--space-2);
+  top: var(--space-8);
+  left: var(--space-8);
   z-index: calc(var(--z-overlay) + 1);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-8) var(--space-16);
   background-color: var(--color-bg, Canvas);
   color: var(--color-text, CanvasText);
   transform: translateY(-200%);

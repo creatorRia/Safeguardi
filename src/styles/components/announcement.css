@@ -1,0 +1,60 @@
+/*
+ * announcement: 상단 배너 (시안 --top-bar-section)
+ * 출처: docs/sections/announcement.md
+ */
+.announcement {
+  background-color: var(--color-announcement-bg);
+  color: var(--color-announcement-text);
+  --color-focus-ring: var(--color-announcement-text);
+}
+
+.announcement__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem; /* 44px */
+  /* 닫기 버튼(44px 터치 영역)과 문구가 겹치지 않게 좌우를 비워 둔다 */
+  padding: var(--space-10) calc(var(--space-16) + 2.75rem);
+}
+
+.announcement__text {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm-line);
+  text-align: center;
+}
+
+.announcement__link {
+  font-weight: var(--font-weight-bold);
+  text-underline-offset: 0.2em;
+}
+
+.announcement__link:hover,
+.announcement__link:focus-visible {
+  text-decoration: underline;
+}
+
+/* 아이콘은 시안대로 28px, 누르는 영역은 44px */
+.announcement__close {
+  position: absolute;
+  top: 50%;
+  right: var(--space-8);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: inherit;
+  transform: translateY(-50%);
+  --icon-size: 1.75rem;
+}
+
+@media (min-width: 1024px) {
+  .announcement__inner {
+    padding-inline: calc(var(--space-48) + 2.75rem);
+  }
+
+  /* 시안: 아이콘 오른쪽 끝이 화면 끝에서 48px → 44px 버튼 안 28px 아이콘이므로 8px 덜 띄운다 */
+  .announcement__close {
+    right: calc(var(--space-48) - var(--space-8));
+  }
+}

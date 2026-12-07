@@ -1,8 +1,10 @@
 /*
  * 디자인 토큰
  * ------------------------------------------------------------
+ * 출처: docs/design-tokens.md (Figma 시안의 Colors / Typography / Grid / Whitespace)
+ *
  * 두 층으로 나눈다.
- *   1) primitive : 시안의 원색 팔레트 그대로 (--palette-*)
+ *   1) primitive : 시안의 원색 팔레트·크기 그대로 (--palette-*, --text-*, --space-*)
  *      → 테마와 무관. 한 번만 정의.
  *   2) semantic  : 용도 이름 (--color-bg, --color-text …)
  *      → 컴포넌트는 이것만 쓴다. 테마가 바뀌면 이 값만 바뀐다.
@@ -13,98 +15,217 @@
  *   - <html data-theme="dark"> : 강제 다크
  *   - <html data-theme="light">: 강제 라이트
  *
- * TODO(2단계): 모든 TODO 값은 시안(Figma) 값으로 채운다. 추측 금지.
- *   → 출처는 docs/design-tokens.md 에 기록
+ * TODO 표시 값은 아직 시안에서 확인하지 못한 것. 추측으로 채우지 않는다.
  */
 
 /* ============================================================
  * 1. Primitive (테마 무관)
  * ============================================================ */
 :root {
-  /* ---- 색상 팔레트 ---- */
-  /* TODO: 브랜드 그린 계열 (히어로 그라데이션 포함) */
-  --palette-green-500: initial; /* TODO */
-  --palette-green-700: initial; /* TODO */
-  /* TODO: 회색 계열 (배경, 본문, 테두리) */
-  --palette-gray-0: #fff; /* TODO: 시안 흰색 확인 */
-  --palette-gray-900: #000; /* TODO: 시안 검정 확인 */
+  /* ---- 색상 팔레트 (Colors 페이지) ---- */
+  --palette-white: #ffffff;
+  --palette-black: #0f0f0f; /* 변수 Base/Black은 #000000 → 차이 확인 필요 */
 
-  /* ---- 폰트 ---- */
-  /*
-   * 영문 시안 폰트를 앞에, Pretendard를 뒤에 둔다.
-   * 영문 폰트에 한글 글리프가 없으므로 영문은 시안 폰트, 한글은 Pretendard로 자동 분리된다.
+  --palette-primary-50: #f1fce9;
+  --palette-primary-100: #e1f8cf;
+  --palette-primary-200: #c4f2a4;
+  --palette-primary-300: #9fe870; /* Brand color */
+  --palette-primary-400: #7bd942;
+  --palette-primary-500: #5bbf23;
+  --palette-primary-600: #449818;
+  --palette-primary-700: #357417;
+  --palette-primary-800: #2e5c18;
+  --palette-primary-900: #294e19;
+  --palette-primary-950: #122b08;
+
+  --palette-secondary-50: #f3f6ef;
+  --palette-secondary-100: #e4ebdc;
+  --palette-secondary-200: #cadabc;
+  --palette-secondary-300: #aac195;
+  --palette-secondary-400: #8ba972;
+  --palette-secondary-500: #6e8e54;
+  --palette-secondary-600: #547040;
+  --palette-secondary-700: #425734;
+  --palette-secondary-800: #37462d; /* Brand color */
+  --palette-secondary-900: #313d2a;
+  --palette-secondary-950: #182013;
+
+  --palette-gray-50: #f9fafb;
+  --palette-gray-100: #f3f4f6;
+  --palette-gray-200: #e5e7eb;
+  --palette-gray-300: #d1d5db;
+  --palette-gray-400: #9ca3af;
+  --palette-gray-500: #6b7280;
+  --palette-gray-600: #4b5563;
+  --palette-gray-700: #374151;
+  --palette-gray-800: #1f2937;
+  --palette-gray-900: #111827;
+  --palette-gray-950: #030712;
+
+  --palette-danger-50: #fef2f2;
+  --palette-danger-100: #fee2e2;
+  --palette-danger-200: #fecaca;
+  --palette-danger-300: #fca5a5;
+  --palette-danger-400: #f87171;
+  --palette-danger-500: #ef4444;
+  --palette-danger-600: #dc2626;
+  --palette-danger-700: #b91c1c;
+  --palette-danger-800: #991b1b;
+  --palette-danger-900: #7f1d1d;
+  --palette-danger-950: #450a0a;
+
+  --palette-success-50: #f0fdf4;
+  --palette-success-100: #dcfce7;
+  --palette-success-200: #bbf7d0;
+  --palette-success-300: #86efac;
+  --palette-success-400: #4ade80;
+  --palette-success-500: #22c55e;
+  --palette-success-600: #16a34a;
+  --palette-success-700: #15803d;
+  --palette-success-800: #166534;
+  --palette-success-900: #14532d;
+  --palette-success-950: #052e16;
+
+  --palette-warning-50: #fffbeb;
+  --palette-warning-100: #fef3c7;
+  --palette-warning-200: #fde68a;
+  --palette-warning-300: #fcd34d;
+  --palette-warning-400: #fbbf24;
+  --palette-warning-500: #f59e0b;
+  --palette-warning-600: #d97706;
+  --palette-warning-700: #b45309;
+  --palette-warning-800: #92400e;
+  --palette-warning-900: #78350f;
+  --palette-warning-950: #451a03;
+
+  /* ---- 폰트 (Typography 페이지) ----
+   * 시안은 서체를 둘로 나눈다: 본문(12~18px) Inter, 제목(20px~) SF Pro Display.
+   * 영문 서체를 앞에, Pretendard를 뒤에 둔다. 영문 서체에는 한글 글자가 없으므로
+   * 영문은 시안 서체로, 한글은 Pretendard로 자동으로 나뉘어 그려진다.
+   *
+   * SF Pro는 웹폰트로 배포할 수 없는 라이선스다. (사용자 결정, 2026-12-07)
+   *   파일을 올리지 않고 "기기에 설치돼 있으면 쓰는" 이름만 적는다.
+   *   (맥·아이폰은 SF Pro, 그 밖의 기기는 Inter로 대신 그려진다)
    */
-  --font-en: 'TODO-EnglishFont'; /* TODO: 시안 영문 폰트명 */
   --font-ko: 'Pretendard Variable', Pretendard;
-  --font-fallback:
-    -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR',
-    'Malgun Gothic', sans-serif;
-  --font-sans: var(--font-en), var(--font-ko), var(--font-fallback);
+  --font-fallback: system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-body: 'Inter', var(--font-ko), var(--font-fallback);
+  --font-heading:
+    'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', var(--font-ko),
+    var(--font-fallback);
 
-  /* ---- 글자 굵기 ---- */
+  /* ---- 굵기 ---- */
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
+  --font-weight-extrabold: 800; /* 시안의 black도 800 */
 
-  /* ---- 글자 크기 (rem 기준 16px) ---- */
-  /* TODO: 시안 Typography 스타일 → 모바일/데스크톱 값 */
-  --font-size-xs: 0.75rem; /* TODO */
-  --font-size-sm: 0.875rem; /* TODO */
-  --font-size-md: 1rem; /* TODO */
-  --font-size-lg: 1.125rem; /* TODO */
-  --font-size-xl: 1.25rem; /* TODO */
-  --font-size-2xl: 1.5rem; /* TODO */
-  --font-size-3xl: 2rem; /* TODO */
-  --font-size-4xl: 3rem; /* TODO: 히어로 제목 */
+  /* ---- 글자 크기 / 줄 높이 (rem, 1rem = 16px) ----
+   * 이름은 시안 토큰 이름 그대로. 자간은 모든 토큰이 0.
+   */
+  --text-xs: 0.75rem; /* 12px */
+  --text-xs-line: 1rem; /* 16px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-sm-line: 1.375rem; /* 22px */
+  --text-base: 1rem; /* 16px */
+  --text-base-line: 1.5rem; /* 24px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-lg-line: 1.75rem; /* 28px */
+  --text-xl: 1.25rem; /* 20px */
+  --text-xl-line: 2rem; /* 32px */
+  --text-2xl: 1.5rem; /* 24px */
+  --text-2xl-line: 2.375rem; /* 38px */
+  --text-3xl: 1.875rem; /* 30px */
+  --text-3xl-line: 2.625rem; /* 42px */
+  --text-4xl: 2.25rem; /* 36px */
+  --text-4xl-line: 3.25rem; /* 52px */
+  --text-5xl: 3rem; /* 48px */
+  --text-5xl-line: 4.5rem; /* 72px */
+  --text-6xl: 3.75rem; /* 60px */
+  --text-6xl-line: 5.375rem; /* 86px */
+  --text-7xl: 4.5rem; /* 72px */
+  --text-7xl-line: 6.75rem; /* 108px */
+  --headline-7xl: 4.5rem; /* 72px */
+  --headline-7xl-line: 5.375rem; /* 86px */
+  --headline-hero: 5rem; /* 80px */
+  --headline-hero-line: 6.375rem; /* 102px */
 
-  /* ---- 줄 간격 ---- */
-  /* 한글은 영문보다 글자가 빽빽해 보여서 본문은 1.6 전후가 읽기 편하다 (시안 값 우선) */
-  --line-height-tight: 1.2; /* TODO: 제목 */
-  --line-height-snug: 1.4; /* TODO */
-  --line-height-normal: 1.6; /* TODO: 본문 */
-
-  /* ---- 자간 ---- */
-  --letter-spacing-tight: -0.02em; /* TODO */
-  --letter-spacing-normal: 0;
-
-  /* ---- 간격 (4px 단위 스케일) ---- */
-  /* TODO: 시안 간격 체계 확인 후 조정 */
-  --space-1: 0.25rem; /* 4px */
-  --space-2: 0.5rem; /* 8px */
-  --space-3: 0.75rem; /* 12px */
-  --space-4: 1rem; /* 16px */
-  --space-5: 1.25rem; /* 20px */
-  --space-6: 1.5rem; /* 24px */
-  --space-8: 2rem; /* 32px */
-  --space-10: 2.5rem; /* 40px */
-  --space-12: 3rem; /* 48px */
-  --space-16: 4rem; /* 64px */
-  --space-20: 5rem; /* 80px */
-  --space-24: 6rem; /* 96px */
+  /* ---- 간격 (Whitespace 페이지) ----
+   * 이름 = 시안의 px 값. 시안에 24px이라고 적혀 있으면 var(--space-24)를 쓴다.
+   */
+  --space-1: 0.0625rem;
+  --space-2: 0.125rem;
+  --space-4: 0.25rem;
+  --space-6: 0.375rem;
+  --space-8: 0.5rem;
+  --space-10: 0.625rem;
+  --space-12: 0.75rem;
+  --space-14: 0.875rem;
+  --space-16: 1rem;
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;
+  --space-28: 1.75rem;
+  --space-32: 2rem;
+  --space-36: 2.25rem;
+  --space-40: 2.5rem;
+  --space-44: 2.75rem;
+  --space-48: 3rem;
+  --space-56: 3.5rem;
+  --space-64: 4rem;
+  --space-80: 5rem;
+  --space-96: 6rem;
+  --space-112: 7rem;
+  --space-128: 8rem;
+  --space-144: 9rem;
+  --space-160: 10rem;
+  --space-176: 11rem;
+  --space-192: 12rem;
+  --space-208: 13rem;
+  --space-224: 14rem;
+  --space-240: 15rem;
+  --space-256: 16rem;
+  --space-288: 18rem;
+  --space-320: 20rem;
+  --space-384: 24rem;
 
   /* ---- 모서리 반경 ---- */
-  --radius-sm: initial; /* TODO */
+  --radius-4: 0.25rem; /* 4px, 시안 변수 rounded-4 (버튼) */
+  --radius-sm: initial; /* TODO: 섹션 작업 때 확인 */
   --radius-md: initial; /* TODO */
   --radius-lg: initial; /* TODO */
   --radius-full: 9999px;
 
-  /* ---- 레이아웃 ---- */
-  --container-max: initial; /* TODO: 시안 콘텐츠 최대 폭 (예: 1200px?) */
-  --container-gutter: var(--space-4); /* TODO: 모바일 좌우 여백 */
-  --header-height: initial; /* TODO */
+  /* ---- 레이아웃 (Grid 페이지) ----
+   * Desktop 1440: 12컬럼 × 85 + 거터 24 → 콘텐츠 1284px, 좌우 78px
+   * Tablet  834 : 6컬럼 × 109 + 거터 24 → 콘텐츠 774px, 좌우 30px
+   * Mobile  428 : 4컬럼(늘어남), 거터 24, 좌우 24px
+   * 컬럼 수(--grid-columns)와 좌우 여백은 layout/container.css에서 기준점마다 바꾼다.
+   */
+  --container-max: 1284px;
+  --container-gutter: var(--space-24);
+  --grid-columns: 4;
+  --grid-gutter: var(--space-24);
+  --header-height: 4.375rem; /* 모바일 70px, 1024px 이상 80px (components/site-header.css) */
 
   /* ---- 브레이크포인트 (참고용) ----
    * CSS 변수는 @media 조건 안에서 쓸 수 없다. 아래 값은 문서/JS 참고용이고,
    * 실제 미디어 쿼리에는 같은 숫자를 직접 적는다. (값을 바꾸면 전체 검색으로 함께 수정)
-   *   md : 768px  → 태블릿 (시안 없음, 직접 처리)
-   *   lg : 1024px → 작은 데스크톱
-   *   xl : 1280px → 데스크톱 시안 기준 폭 근처
-   * TODO: 시안 프레임 폭(데스크톱/모바일) 확인 후 확정
+   *   0 ~ 767px    : Mobile  (시안 Mobile 그리드 428, 4컬럼)
+   *   768 ~ 1023px : Tablet  (시안 Tablet 그리드 834, 6컬럼)
+   *   1024px ~     : Desktop (시안 Desktop 그리드 1440, 12컬럼)
+   * 근거와 태블릿 섹션별 적용 방안: docs/responsive.md
    */
-  --bp-md: 768px;
-  --bp-lg: 1024px;
-  --bp-xl: 1280px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+
+  /* ---- 그림자 ----
+   * 시안 이름: shadow-sm, shadow, shadow-md, shadow-lg, shadow-xl, shadow-2xl, shadow-floating
+   * TODO: 세부 값은 섹션에서 실제로 쓰는 것만 확인해서 추가
+   */
 
   /* ---- 움직임 ---- */
   --duration-fast: 150ms;
@@ -118,26 +239,42 @@
 
 /* ============================================================
  * 2. Semantic - 라이트 (기본값)
+ *    시안 가이드에 용도별 색 정의가 없다. 섹션 작업 때 라이트 시안에서 확인해 연결한다.
  * ============================================================ */
 :root {
   color-scheme: light;
 
-  --color-bg: var(--palette-gray-0); /* TODO */
+  --color-brand: var(--palette-primary-300); /* 시안 Brand color */
+  --color-brand-dark: var(--palette-secondary-800); /* 시안 Brand color */
+
+  --color-bg: initial; /* TODO */
   --color-bg-subtle: initial; /* TODO: 섹션 구분 배경 */
   --color-surface: initial; /* TODO: 카드, 표 배경 */
-  --color-text: var(--palette-gray-900); /* TODO */
+  --color-text: initial; /* TODO */
   --color-text-muted: initial; /* TODO: 보조 텍스트 (AA 4.5:1 확인) */
   --color-border: initial; /* TODO */
-  --color-primary: var(--palette-green-500); /* TODO */
-  --color-primary-hover: var(--palette-green-700); /* TODO */
-  --color-on-primary: initial; /* TODO: 초록 버튼 위 글자색 */
+  --color-primary: var(--palette-primary-300); /* 주 버튼 (헤더 Try a demo, 두 테마 같음) */
+  --color-primary-hover: var(--palette-primary-400); /* 시안에 hover 없음 → 직접 정함 */
+  --color-on-primary: var(--palette-secondary-900); /* 주 버튼 글자 (대비 7.8:1) */
   --color-focus-ring: initial; /* TODO: 배경 대비 3:1 이상 */
 
-  --gradient-hero: initial; /* TODO: 히어로 초록 그라데이션 */
+  /* 상단 배너 (docs/sections/announcement.md)
+   * 시안 값은 Secondary 500(#6E8E54)이지만 흰 14px 글자 대비 3.71:1로 AA(4.5:1) 미달.
+   * 한 단계 진한 Secondary 600으로 변경 → 대비 5.57:1 (사용자 결정, 2026-12-07) */
+  --color-announcement-bg: var(--palette-secondary-600);
+  --color-announcement-text: var(--palette-white);
 
-  --shadow-sm: initial; /* TODO */
-  --shadow-md: initial; /* TODO */
-  --shadow-lg: initial; /* TODO: 대시보드 이미지 그림자 */
+  /* 히어로 위 헤더 (docs/sections/site-header.md) — 두 테마 모두 흰 글자 */
+  --color-on-hero: var(--palette-white);
+  --color-on-hero-subtle: var(--palette-secondary-100); /* Request 버튼 글자·테두리 */
+  --color-on-hero-hover: rgb(255 255 255 / 0.08); /* 어두운 배경 위 버튼 hover (직접 정함) */
+  --color-menu-divider: rgb(255 255 255 / 0.16); /* 모바일 메뉴 구분선 (직접 정함) */
+
+  /* 모바일 메뉴 패널 (시안 없음, 직접 설계: docs/sections/mobile-menu.md) */
+  --color-menu-bg: var(--palette-secondary-800);
+
+  /* TODO: 히어로 섹션을 읽은 뒤 실제 그라데이션으로 교체. 지금은 헤더 확인용 임시 단색 */
+  --gradient-hero: var(--palette-secondary-800);
 }
 
 /* ============================================================
@@ -157,16 +294,13 @@
     --color-text: initial; /* TODO */
     --color-text-muted: initial; /* TODO */
     --color-border: initial; /* TODO */
-    --color-primary: initial; /* TODO */
-    --color-primary-hover: initial; /* TODO */
-    --color-on-primary: initial; /* TODO */
     --color-focus-ring: initial; /* TODO */
 
-    --gradient-hero: initial; /* TODO */
+    --color-announcement-bg: var(--palette-gray-700); /* 시안 다크 배너 (대비 10.3:1) */
+    --color-menu-bg: var(--palette-gray-900); /* 직접 설계 */
 
-    --shadow-sm: initial; /* TODO */
-    --shadow-md: initial; /* TODO */
-    --shadow-lg: initial; /* TODO */
+    /* TODO: 히어로 섹션을 읽은 뒤 실제 그라데이션으로 교체 (임시 단색) */
+    --gradient-hero: var(--palette-secondary-950);
   }
 }
 
@@ -179,14 +313,11 @@
   --color-text: initial; /* TODO */
   --color-text-muted: initial; /* TODO */
   --color-border: initial; /* TODO */
-  --color-primary: initial; /* TODO */
-  --color-primary-hover: initial; /* TODO */
-  --color-on-primary: initial; /* TODO */
   --color-focus-ring: initial; /* TODO */
 
-  --gradient-hero: initial; /* TODO */
+  --color-announcement-bg: var(--palette-gray-700); /* 시안 다크 배너 (대비 10.3:1) */
+  --color-menu-bg: var(--palette-gray-900); /* 직접 설계 */
 
-  --shadow-sm: initial; /* TODO */
-  --shadow-md: initial; /* TODO */
-  --shadow-lg: initial; /* TODO */
+  /* TODO: 히어로 섹션을 읽은 뒤 실제 그라데이션으로 교체 (임시 단색) */
+  --gradient-hero: var(--palette-secondary-950);
 }

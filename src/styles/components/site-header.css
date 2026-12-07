@@ -1,0 +1,188 @@
+/*
+ * site-header: 헤더 + 모바일 메뉴
+ * 출처: docs/sections/site-header.md, docs/sections/mobile-menu.md(직접 설계)
+ *
+ * 0 ~ 1023px : 로고 + 햄버거 버튼. 메뉴는 버튼을 누르면 화면 전체 패널로 열린다.
+ * 1024px ~   : 로고 · 가운데 메뉴 · 오른쪽 버튼 (데스크톱 시안)
+ *
+ * 헤더는 항상 히어로 배경 위에 있으므로 배경은 투명, 글자는 흰색 (두 테마 같음).
+ * 히어로가 헤더 아래까지 배경을 깔아 준다 (components/hero.css).
+ */
+
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 5rem; /* 80px */
+  }
+}
+
+.site-header {
+  position: relative;
+  z-index: var(--z-header);
+  color: var(--color-on-hero);
+  /* 초록 배경 위에서 잘 보이는 포커스 링 (흰 배경용 기본값과 따로) */
+  --color-focus-ring: var(--color-brand);
+}
+
+/* 모바일·태블릿: 2칸 그리드. 첫 줄 = 로고 | 햄버거 (헤더 높이 고정), 둘째 줄 = 펼친 메뉴 (두 칸 차지)
+   버린 방법: flex-wrap → 메뉴가 펼쳐지면 첫 줄 높이가 버튼 높이(44px)로 줄어든다. */
+.site-header__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: var(--header-height);
+  align-items: center;
+  /* 시안 모바일 좌우 22px */
+  padding-inline: 1.375rem;
+}
+
+.site-header__logo {
+  justify-self: start; /* 그리드 칸 전체로 늘어나 클릭 영역이 넓어지지 않게 */
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.375rem; /* 22px (시안) */
+}
+
+/* 햄버거 버튼: 아이콘은 시안대로 30px, 누르는 영역은 44px */
+.site-header__toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  /* 44px 버튼 안의 30px 아이콘 오른쪽 끝을 여백 선에 맞춘다 */
+  margin-inline-end: -0.4375rem;
+  color: inherit;
+  --icon-size: 1.875rem;
+}
+
+.site-header__toggle[aria-expanded='true'] .icon--menu,
+.site-header__toggle[aria-expanded='false'] .icon--close {
+  display: none;
+}
+
+/* ---- 모바일 메뉴 패널 ----
+ * JS가 없으면 그냥 펼쳐진 목록으로 보인다 (내용 접근 보장).
+ * JS가 있으면(html.js) 닫혀 있다가 .is-open일 때만 보인다.
+ */
+.site-header__menu {
+  grid-column: 1 / -1;
+  padding-block: var(--space-8) var(--space-32);
+}
+
+.js .site-header__menu {
+  display: none;
+}
+
+.site-nav__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-56);
+  border-bottom: 1px solid var(--color-menu-divider);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-lg-line);
+}
+
+.site-header__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-top: var(--space-32);
+}
+
+.site-header__actions .button {
+  width: 100%;
+  min-height: var(--space-48);
+}
+
+/* 메뉴가 열린 상태: 헤더가 화면 전체를 덮는 패널이 된다 */
+.site-header.is-open {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background-color: var(--color-menu-bg);
+}
+
+.js .site-header.is-open .site-header__menu {
+  display: block;
+  animation: site-menu-in var(--duration-base) var(--ease-out);
+}
+
+@keyframes site-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+/* 메뉴가 열려 있는 동안 뒤 본문 스크롤 잠금 */
+:root.has-menu-open {
+  overflow: hidden;
+}
+
+/* Tablet: 좌우 여백 30px (시안 Tablet 그리드) */
+@media (min-width: 768px) {
+  .site-header__inner {
+    padding-inline: 1.875rem;
+  }
+}
+
+/* ---- Desktop: 시안 데스크톱 헤더 ---- */
+@media (min-width: 1024px) {
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    min-height: var(--header-height);
+    padding-inline: var(--space-48);
+  }
+
+  .site-header__toggle {
+    display: none;
+  }
+
+  .site-header__menu,
+  .js .site-header__menu {
+    display: flex;
+    flex: 1;
+    justify-content: flex-end;
+    padding: 0;
+  }
+
+  /* 메뉴 묶음은 로고·버튼 폭과 상관없이 페이지 가로 가운데 (시안) */
+  .site-nav {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .site-nav__list {
+    display: flex;
+    gap: var(--space-56);
+  }
+
+  .site-nav__link {
+    min-height: auto;
+    border: 0;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--text-sm-line);
+    white-space: nowrap;
+    text-underline-offset: 0.3em;
+  }
+
+  .site-nav__link:hover {
+    text-decoration: underline;
+  }
+
+  .site-header__actions {
+    flex-direction: row;
+    gap: var(--space-14);
+    margin: 0;
+  }
+
+  .site-header__actions .button {
+    width: auto;
+    min-height: 2.625rem; /* 42px */
+  }
+}

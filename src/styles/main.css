@@ -13,10 +13,14 @@
 /* layout */
 @import './layout/container.css' layer(layout);
 
-/* components: 섹션 작업 때 하나씩 추가 (BEM 블록 1개 = 파일 1개)
+/* components: BEM 블록 1개 = 파일 1개 */
+@import './components/icon.css' layer(components);
+@import './components/button.css' layer(components);
 @import './components/announcement.css' layer(components);
 @import './components/site-header.css' layer(components);
 @import './components/hero.css' layer(components);
+
+/* 섹션 작업 때 하나씩 추가
 @import './components/feature.css' layer(components);
 @import './components/partners.css' layer(components);
 @import './components/pricing.css' layer(components);

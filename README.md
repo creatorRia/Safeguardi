@@ -10,7 +10,7 @@ Figma 시안을 HTML / CSS / 바닐라 JS로 퍼블리싱한 포트폴리오 작
 
 - 시안: **UI/UX Project - SafeguardI SAAS Landing Page Design** (Figma Community)
   https://www.figma.com/design/iolBGGQC7PvhVKD7CKtLuD/
-- 디자이너: TODO (Figma Community 페이지의 작성자 이름과 프로필 링크)
+- 디자이너: lamfigo <!-- TODO: Figma Community 프로필 링크 -->
 - 이 저장소는 퍼블리싱(코드 구현) 연습·포트폴리오 목적이며, 디자인의 저작권은 원작자에게 있습니다.
   시안의 라이선스에 따라 디자인 재판매나 유료 디지털 상품 제작에는 사용하지 않습니다.
 
@@ -60,13 +60,14 @@ src/
     layout/          배치 (container 등)
     components/      BEM 블록별 스타일
     utilities.css    sr-only, skip-link
-public/              이미지, 아이콘, 폰트
+  assets/icons/      아이콘 SVG
+public/              이미지, 폰트
 docs/                시안에서 추출한 토큰·섹션 스펙 기록
 ```
 
 ## 구현 원칙
 
-- **반응형**: 모바일 우선. 768px / 1024px / 1280px 기준점
+- **반응형**: 모바일 우선. 시안 그리드 가이드에 맞춰 Mobile(~767px, 4컬럼) / Tablet(768~1023px, 6컬럼) / Desktop(1024px~, 12컬럼). 태블릿 시안이 없어 섹션별로 데스크톱·모바일 디자인 중 맞는 쪽을 골라 적용 (docs/responsive.md)
 - **테마**: OS 설정(`prefers-color-scheme`)을 따르고, `data-theme`으로 직접 전환 가능
 - **CSS 구조**: 디자인 토큰(커스텀 프로퍼티) + BEM 클래스 + `@layer`로 우선순위 관리
 - **접근성**: 시맨틱 랜드마크, 제목 순서, 본문 바로가기, `:focus-visible`, 명도 대비 AA

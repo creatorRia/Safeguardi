@@ -1,0 +1,13 @@
+/*
+ * hero: 히어로 섹션
+ * TODO: 히어로 섹션을 읽은 뒤 채운다. 지금은 헤더 아래에 배경을 깔아 주는 부분만 있다.
+ *
+ * 시안에서 초록 배경은 헤더 뒤부터 시작한다. header와 main은 형제 요소라 하나로 감쌀 수 없으므로,
+ * 히어로를 헤더 높이만큼 위로 끌어올리고(margin) 같은 만큼 안쪽 여백을 줘서 배경만 헤더 뒤로 넣는다.
+ * 버린 방법: 헤더에 같은 배경 지정 → 그라데이션이 헤더와 히어로에서 끊겨 보인다.
+ */
+.hero {
+  margin-top: calc(var(--header-height) * -1);
+  padding-top: var(--header-height);
+  background: var(--gradient-hero);
+}
