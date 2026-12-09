@@ -16,10 +16,13 @@
 
 - HTML / CSS / 바닐라 JS. 프레임워크·CSS 전처리기 쓰지 않음
 - Vite(vanilla)로 개발 서버와 빌드. 결과물은 `dist/` 정적 파일
-- 폰트 (텍스트는 나중에 한글로 교체 예정)
+- 폰트 (텍스트는 한글로 교체 완료, 2026-12-09. 브랜드·회사 이름·주소·이미지 속 글자는 원문 유지)
   - 본문(12~18px): Inter (Google Fonts) / 제목(20px~): SF Pro Display / 한글: Pretendard
   - SF Pro Display는 라이선스상 웹폰트로 배포하지 않는다. 기기에 설치된 경우에만 쓰고(맥·iOS),
     없으면 Inter로 대체된다 (사용자 결정). 폰트 파일을 public/fonts에 넣지 말 것.
+  - 제목 서체 순서는 SF Pro Display → Pretendard → Inter (맥에서도 한글 제목이 Pretendard로 나오게, tokens.css 주석)
+- 파비콘은 만들지 않는다 (사용자 결정, 2026-12-09)
+- 배포: GitHub Pages (https://creatorria.github.io/Safeguardi/), `main` 푸시 시 GitHub Actions가 자동 배포
 - Prettier로 포맷 (`npm run format`), git으로 버전 관리
 
 ## 폴더 구조

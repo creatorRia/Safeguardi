@@ -5,7 +5,9 @@ Figma Community 공개 시안을 HTML / CSS / 바닐라 JS로 구현한 **시안
 데스크톱·모바일 시안을 기준으로 태블릿 등 중간 화면까지 반응형으로 구현하고,
 라이트/다크 테마와 웹 접근성(키보드 조작, 명도 대비 AA, 시맨틱 마크업)을 함께 다뤘습니다.
 
-> 8개 섹션의 마크업, 스타일(반응형, 라이트/다크), 이미지·아이콘 에셋 적용까지 완성했습니다.
+**🔗 사이트 보기: https://creatorria.github.io/Safeguardi/**
+
+> 8개 섹션의 마크업, 스타일(반응형, 라이트/다크), 이미지·아이콘 에셋, 한글 문구까지 완성했습니다.
 
 ## 스크린샷
 
@@ -44,7 +46,8 @@ Figma Community 공개 시안을 HTML / CSS / 바닐라 JS로 구현한 **시안
 - HTML5, CSS3(커스텀 프로퍼티, Cascade Layers), Vanilla JS(ES Modules)
 - Vite — 개발 서버와 정적 빌드
 - Prettier — 코드 포맷
-- 폰트: 본문 Inter, 제목 SF Pro Display(설치된 기기에서만, 없으면 Inter), 한글 Pretendard
+- 폰트: 본문 Inter, 제목 SF Pro Display(설치된 기기에서만), 한글 Pretendard
+- GitHub Actions + GitHub Pages — `main`에 푸시하면 자동 빌드·배포 (`.github/workflows/deploy.yml`)
 
 ## 실행 방법
 
@@ -84,7 +87,7 @@ docs/                시안에서 추출한 토큰·섹션 스펙 기록
 - **테마**: OS 설정(`prefers-color-scheme`)을 따르고, `data-theme`으로 직접 전환 가능
 - **CSS 구조**: 디자인 토큰(커스텀 프로퍼티) + BEM 클래스 + `@layer`로 우선순위 관리
 - **접근성**: 시맨틱 랜드마크, 제목 순서, 본문 바로가기, `:focus-visible`, 명도 대비 AA
-- **한글 대응**: `word-break: keep-all`, 읽기 편한 줄 간격
+- **한글 대응**: `word-break: keep-all`, 제목 `text-wrap: balance`(줄 길이 고르게), 읽기 편한 줄 간격
 - **이미지**: WebP, `loading="lazy"`, 크기 속성으로 레이아웃 흔들림 방지, `srcset`으로 화면 크기에 맞는 그림, 테마별 그림은 지금 테마 것만 표시
 
 ## 작업하며 결정한 것
@@ -92,4 +95,5 @@ docs/                시안에서 추출한 토큰·섹션 스펙 기록
 - **시안에 없는 화면은 디자인 시스템 안에서 보완**: 모바일 메뉴 열린 화면, 태블릿 화면 (docs/sections/mobile-menu.md, docs/responsive.md)
 - **요금제는 표와 카드를 따로 마크업**: 좁은 화면에서 표를 억지로 줄이지 않고, 스크린 리더도 각 칸을 "포함/미포함"으로 읽도록 했습니다.
 - **시안끼리 값이 다른 곳은 기록하고 하나로 맞춤**: 라이트/다크·데스크톱/모바일 프레임 사이의 차이와 선택 이유를 docs/sections/에 남겼습니다.
+- **문구는 한글로 옮김**: 시안의 영문 문구를 한국어 사용자에게 맞게 옮겼습니다. 브랜드·회사 이름, 미국 주소, 시안 이미지(대시보드·차트) 속 글자는 원본 그대로 두었습니다.
 - **명도 대비 예외도 기록**: AA 기준에 못 미치는 시안 색 2곳은 시안을 따르되, 대비 값과 대안 색을 함께 적었습니다 (docs/sections/pricing.md, docs/sections/footer.md).

@@ -105,14 +105,17 @@
    *
    * SF Pro는 웹폰트로 배포할 수 없는 라이선스다. (사용자 결정, 2026-12-07)
    *   파일을 올리지 않고 "기기에 설치돼 있으면 쓰는" 이름만 적는다.
-   *   (맥·아이폰은 SF Pro, 그 밖의 기기는 Inter로 대신 그려진다)
+   *
+   * 한글 교체 후 (2026-12-09): 제목에서 Pretendard를 -apple-system보다 앞으로 옮겼다.
+   *   -apple-system(맥 시스템 서체)은 한글도 갖고 있어서, 뒤에 두면 맥에서만 한글 제목이
+   *   Apple SD Gothic Neo로 그려지고 다른 기기(Pretendard)와 모양이 달라진다.
+   *   그래서 SF Pro Display가 설치되지 않은 기기는 제목의 영문도 Pretendard로 그려진다.
+   *   Pretendard의 영문은 Inter를 바탕으로 만들어져 "없으면 Inter" 결정과 거의 같은 모양이다.
    */
   --font-ko: 'Pretendard Variable', Pretendard;
   --font-fallback: system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
   --font-body: 'Inter', var(--font-ko), var(--font-fallback);
-  --font-heading:
-    'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', var(--font-ko),
-    var(--font-fallback);
+  --font-heading: 'SF Pro Display', var(--font-ko), 'Inter', var(--font-fallback);
 
   /* ---- 굵기 ---- */
   --font-weight-thin: 100;
