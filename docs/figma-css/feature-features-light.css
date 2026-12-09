@@ -1,0 +1,690 @@
+/* ì¶œì²˜: Figma Copy as code > CSS (all layers), Components '--section-page-dektop' Theme=Light-mode, Section=Features, 2026-12-08 */
+/* Theme=Light-mode, Section=Features */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+flex-wrap: wrap;
+align-items: center;
+align-content: center;
+padding: 0px;
+gap: 67px;
+
+position: absolute;
+width: 1282px;
+height: 522px;
+left: 21px;
+top: 729px;
+
+
+
+/* text */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 32px;
+
+width: 630px;
+height: 488px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* header-title-section */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+
+width: 438px;
+height: 128px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Features */
+
+width: 66px;
+height: 24px;
+
+/* text-base/regular */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+text-align: center;
+
+color: #5BBF23;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Let¡¯s check the great featurs Powered by Open AI */
+
+width: 438px;
+height: 104px;
+
+/* text-4xl/medium */
+font-family: 'SF Pro Display';
+font-style: normal;
+font-weight: 500;
+font-size: 36px;
+line-height: 52px;
+/* or 144% */
+
+color: #182013;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* SafeguardI works by securely connecting with the tools you already use to run your business with advanced features powered by AI. */
+
+width: 630px;
+height: 64px;
+
+/* text-xl/regular */
+font-family: 'SF Pro Display';
+font-style: normal;
+font-weight: 400;
+font-size: 20px;
+line-height: 32px;
+/* or 160% */
+
+color: #4B5563;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* itemes */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 13px;
+
+width: 521px;
+height: 170px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* item-check */
+
+box-sizing: border-box;
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 12px 0px;
+gap: 16px;
+
+width: 521px;
+height: 48px;
+
+border-bottom: 1px solid #D1D5DB;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.38%;
+right: 9.38%;
+top: 9.38%;
+bottom: 9.38%;
+
+background: #5BBF23;
+
+
+/* Access real-time financing with live data connections */
+
+width: 363px;
+height: 22px;
+
+/* text-sm/medium */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 700;
+font-size: 14px;
+line-height: 22px;
+/* identical to box height, or 157% */
+
+color: #111827;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* item-check */
+
+box-sizing: border-box;
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 12px 0px;
+gap: 16px;
+
+width: 521px;
+height: 48px;
+
+border-bottom: 1px solid #D1D5DB;
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.38%;
+right: 9.38%;
+top: 9.38%;
+bottom: 9.38%;
+
+background: #5BBF23;
+
+
+/* Sync billing, banking, and accounting in just a few clicks */
+
+width: 381px;
+height: 22px;
+
+/* text-sm/medium */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 700;
+font-size: 14px;
+line-height: 22px;
+/* identical to box height, or 157% */
+
+color: #111827;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* item-check */
+
+box-sizing: border-box;
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 12px 0px;
+gap: 16px;
+
+width: 521px;
+height: 48px;
+
+border-bottom: 1px solid #D1D5DB;
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.38%;
+right: 9.38%;
+top: 9.38%;
+bottom: 9.38%;
+
+background: #5BBF23;
+
+
+/* Bank-level security and SOC2 certified */
+
+width: 264px;
+height: 22px;
+
+/* text-sm/medium */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 700;
+font-size: 14px;
+line-height: 22px;
+/* identical to box height, or 157% */
+
+color: #111827;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* --badge-pill-light */
+
+box-sizing: border-box;
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 4px 12px;
+gap: 10px;
+
+width: 184px;
+height: 30px;
+
+background: rgba(0, 0, 0, 0.13);
+border: 1px solid rgba(0, 0, 0, 0.12);
+border-radius: 100px;
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* baddge */
+
+width: 134px;
+height: 22px;
+
+/* text-sm/regular */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 22px;
+/* identical to box height, or 157% */
+text-align: center;
+
+color: #37462D;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* chevron-right */
+
+width: 16px;
+height: 16px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 34.38%;
+right: 34.38%;
+top: 18.75%;
+bottom: 18.75%;
+
+border: 1px solid #37462D;
+
+
+/* Image */
+
+width: 585px;
+height: 522px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* BG */
+
+position: absolute;
+width: 585px;
+height: 522px;
+left: 697px;
+top: 0px;
+
+background: #F3F4F6;
+border-radius: 20px;
+
+
+/* Group 39 */
+
+position: absolute;
+width: 399px;
+height: 233px;
+left: 790px;
+top: 146px;
+
+
+
+/* Development Illustration */
+
+position: absolute;
+width: 399px;
+height: 167.5px;
+left: 790px;
+top: 211.5px;
+
+
+
+/* Rectangle 12 */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 123px;
+height: 105px;
+left: 790px;
+top: 274px;
+
+background: #FFFFFF;
+border: 1px solid #E5E7EB;
+border-radius: 16px;
+
+
+/* smartphone */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 831px;
+top: 306px;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 8.33%;
+bottom: 8.33%;
+
+border: 2px solid #5BBF23;
+
+
+/* Vector */
+
+position: absolute;
+left: 50%;
+right: 49.96%;
+top: 75%;
+bottom: 25%;
+
+border: 2px solid #5BBF23;
+
+
+/* Rectangle 130 */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 123px;
+height: 105px;
+left: 928px;
+top: 274px;
+
+background: #FFFFFF;
+border: 1px solid #E5E7EB;
+border-radius: 16px;
+
+
+/* monitor */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 969px;
+top: 306px;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 12.5%;
+bottom: 29.17%;
+
+border: 2px solid #5BBF23;
+
+
+/* Vector */
+
+position: absolute;
+left: 33.33%;
+right: 33.33%;
+top: 87.5%;
+bottom: 12.5%;
+
+border: 2px solid #5BBF23;
+
+
+/* Vector */
+
+position: absolute;
+left: 50%;
+right: 50%;
+top: 70.83%;
+bottom: 12.5%;
+
+border: 2px solid #5BBF23;
+
+
+/* Rectangle 131 */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 123px;
+height: 105px;
+left: 1066px;
+top: 274px;
+
+background: #FFFFFF;
+border: 1px solid #E5E7EB;
+border-radius: 16px;
+
+
+/* globe */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 1107px;
+top: 306px;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 8.33%;
+bottom: 8.33%;
+
+border: 2px solid #5BBF23;
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 50%;
+bottom: 50%;
+
+border: 2px solid #5BBF23;
+
+
+/* Vector */
+
+position: absolute;
+left: 33.33%;
+right: 33.33%;
+top: 8.33%;
+bottom: 8.33%;
+
+border: 2px solid #5BBF23;
+
+
+/* Group 21 --> Rectangle 130 */
+
+position: absolute;
+width: 9px;
+height: 62.5px;
+left: 983px;
+top: 211.5px;
+
+border: 3px solid #CADABC;
+border-radius: 20px;
+
+
+/* Group 21 --> Rectangle 12 */
+
+position: absolute;
+width: 140px;
+height: 62.5px;
+left: 852px;
+top: 211.5px;
+
+background: #37462D;
+border: 3px solid #CADABC;
+
+
+/* Group 21 --> Rectangle 131 */
+
+position: absolute;
+width: 144.5px;
+height: 62.5px;
+left: 983px;
+top: 211.5px;
+
+border: 3px solid #CADABC;
+
+
+/* Group 40 */
+
+position: absolute;
+width: 79px;
+height: 79px;
+left: 948px;
+top: 146px;
+
+
+
+/* Ellipse 1 */
+
+position: absolute;
+width: 79px;
+height: 79px;
+left: 948px;
+top: 146px;
+
+background: linear-gradient(191.1deg, #9AEC6C 5.5%, #57BD1E 92.32%);
+
+
+/* Vector */
+
+position: absolute;
+width: 48.35px;
+height: 49px;
+left: calc(50% - 48.35px/2 + 346.18px);
+top: calc(50% - 49px/2 - 75.5px);
+
+background: #F1FCE9;

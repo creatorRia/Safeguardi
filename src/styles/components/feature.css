@@ -1,0 +1,143 @@
+/*
+ * feature: 기능 소개 섹션 (Why Us, Features)
+ * 출처: docs/sections/feature.md, 섹션 간격은 docs/sections/page.md
+ *
+ * 0 ~ 767px : 그림 위 · 글 아래 (모바일 시안)
+ * 768px ~   : 그림과 글 2단 (데스크톱 시안. 태블릿도 2단 — docs/responsive.md)
+ *             --reverse 는 데스크톱에서 그림을 오른쪽으로 보낸다. HTML 순서는 그대로(그림 → 글)라
+ *             모바일에서는 두 섹션 모두 그림이 먼저 나온다 (시안과 같음).
+ */
+/* 섹션 사이 간격은 "뒤에 오는 섹션의 위 여백"으로 준다 (모바일 시안).
+ * 대시보드 이미지 → 첫 기능 소개 64, 기능 소개 두 개 사이 96. 로고 섹션 앞 90은 partners.css가 맡는다.
+ * 버린 방법: :first-of-type → 히어로도 section이라 첫 번째로 잡히지 않는다. */
+.feature {
+  padding-top: var(--space-64);
+}
+
+.feature + .feature {
+  padding-top: var(--space-96);
+}
+
+.feature__inner {
+  display: grid;
+  /* 시안: Why Us 32 / Features 67 → 32로 통일 (docs/sections/feature.md) */
+  gap: var(--space-32);
+}
+
+/* 그림 상자: 시안 585 × 522 비율 유지 */
+.feature__media {
+  aspect-ratio: 585 / 522;
+  border-radius: 1.25rem; /* 20px */
+  background-color: var(--color-surface-muted);
+}
+
+.feature__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-32);
+}
+
+/* Why Us: 머리(작은 제목+제목)와 내용 사이가 좁고, 내용 안 간격이 따로 있다 */
+.feature__body--split {
+  gap: var(--space-16);
+}
+
+.feature__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  width: 100%;
+}
+
+.feature__eyebrow {
+  color: var(--color-eyebrow);
+  font-size: var(--text-base);
+  line-height: var(--text-base-line);
+}
+
+.feature__title {
+  color: var(--color-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-2xl-line);
+}
+
+.feature__title-sub {
+  display: block;
+  color: var(--color-heading-sub);
+}
+
+.feature__text {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm-line);
+}
+
+/* Why Us 구분선: 앞 59px 진하게 + 나머지 연하게, 사이 10px (시안) */
+.feature__divider {
+  display: flex;
+  gap: var(--space-10);
+  height: 1px;
+}
+
+.feature__divider::before,
+.feature__divider::after {
+  content: '';
+}
+
+.feature__divider::before {
+  flex: 0 0 3.6875rem; /* 59px */
+  background-color: var(--color-divider-strong);
+}
+
+.feature__divider::after {
+  flex: 1;
+  background-color: var(--color-divider);
+}
+
+/* ---- Tablet 이상: 2단 ---- */
+@media (min-width: 768px) {
+  .feature {
+    padding-top: 13.125rem; /* 210px */
+  }
+
+  .feature + .feature {
+    padding-top: var(--space-160);
+  }
+
+  .feature__inner {
+    /* 시안 585 : 630 비율. 그림↔글 69 / 67 → 69로 통일 */
+    grid-template-columns: minmax(0, 585fr) minmax(0, 630fr);
+    gap: 4.3125rem; /* 69px */
+    align-items: start; /* Why Us: 위 정렬 */
+  }
+
+  .feature--reverse .feature__inner {
+    grid-template-columns: minmax(0, 630fr) minmax(0, 585fr);
+    align-items: center; /* Features: 가운데 정렬 */
+  }
+
+  .feature--reverse .feature__media {
+    order: 1; /* 그림을 오른쪽으로 */
+  }
+
+  .feature__body--split {
+    gap: var(--space-28);
+  }
+
+  .feature__content {
+    gap: 3.75rem; /* 60px */
+  }
+
+  .feature__title {
+    font-size: var(--text-4xl);
+    line-height: var(--text-4xl-line);
+  }
+
+  .feature__text {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    line-height: var(--text-xl-line);
+  }
+}

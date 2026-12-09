@@ -32,3 +32,8 @@
   -webkit-mask-image: url('../../assets/icons/menu.svg');
   mask-image: url('../../assets/icons/menu.svg');
 }
+
+.icon--chevron-right {
+  -webkit-mask-image: url('../../assets/icons/chevron-right.svg');
+  mask-image: url('../../assets/icons/chevron-right.svg');
+}

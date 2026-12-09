@@ -194,9 +194,12 @@
 
   /* ---- 모서리 반경 ---- */
   --radius-4: 0.25rem; /* 4px, 시안 변수 rounded-4 (버튼) */
+  --radius-8: 0.5rem; /* 8px, 요금제 모바일 카드 (시안 값) */
   --radius-sm: initial; /* TODO: 섹션 작업 때 확인 */
   --radius-md: initial; /* TODO */
   --radius-lg: initial; /* TODO */
+  --radius-22: 1.375rem; /* 22px, 히어로 로고 카드 (시안 값, 변수 없음) */
+  --radius-pill: 100px; /* 시안 변수 rounded-pill (배지) */
   --radius-full: 9999px;
 
   /* ---- 레이아웃 (Grid 페이지) ----
@@ -247,16 +250,46 @@
   --color-brand: var(--palette-primary-300); /* 시안 Brand color */
   --color-brand-dark: var(--palette-secondary-800); /* 시안 Brand color */
 
-  --color-bg: initial; /* TODO */
+  --color-bg: var(--palette-white); /* 페이지 배경 (docs/sections/page.md) */
   --color-bg-subtle: initial; /* TODO: 섹션 구분 배경 */
   --color-surface: initial; /* TODO: 카드, 표 배경 */
-  --color-text: initial; /* TODO */
-  --color-text-muted: initial; /* TODO: 보조 텍스트 (AA 4.5:1 확인) */
-  --color-border: initial; /* TODO */
+  --color-surface-muted: var(--palette-gray-100); /* 기능 소개 그림 상자 */
+  --color-heading: var(--palette-secondary-950); /* 섹션 제목 */
+  --color-heading-sub: var(--palette-gray-500); /* 제목 둘째 줄 (36px 큰 글자, 대비 4.83:1) */
+  --color-eyebrow: var(
+    --palette-primary-500
+  ); /* 제목 위 작은 글자. 대비 2.35:1 AA 미달이지만 시안 색 유지 (사용자 결정, 2026-12-08) */
+  --color-text: var(--palette-gray-900);
+  --color-text-muted: var(--palette-gray-600); /* 설명 글 (대비 7.56:1) */
+  --color-checklist-text: var(--palette-gray-900); /* Why Us 체크 목록 */
+  --color-border: var(--palette-gray-300); /* 목록 구분선 */
+  --color-divider-strong: var(--palette-gray-950); /* Why Us 구분선 진한 부분 */
+  --color-divider: var(--palette-gray-300); /* Why Us 구분선 연한 부분 */
+  --color-partners-text: var(--palette-gray-500); /* 로고 섹션 문장 (24px 보통 굵기, 대비 4.83:1) */
+  --color-partners-strong: var(
+    --palette-gray-950
+  ); /* 문장 강조 부분. 모바일 시안은 Secondary 950 → 데스크톱 값으로 통일 */
+  /* 요금제 (docs/sections/pricing.md) */
+  --color-pricing-sub: var(--palette-gray-500); /* 제목 회색 부분, 설명, 기능 이름 */
+  --color-pricing-plan: var(--palette-gray-700); /* 플랜 이름 */
+  --color-pricing-strong: var(--palette-gray-950); /* 체크, 카드 "Features:" */
+  --color-pricing-line: var(--palette-gray-200); /* 표 칸 구분선 */
+  --color-pricing-stripe: var(
+    --palette-gray-100
+  ); /* 표 짝수 줄 배경. 위 글자와 대비 4.39:1 AA 미달이지만 시안 색 유지 (사용자 결정, 2026-12-08) */
+  /* 바닥글 (docs/sections/footer.md) */
+  --color-footer-bg: var(--palette-gray-50);
+  --color-footer-heading: var(--palette-secondary-800); /* 로고, 메뉴 제목 (대비 9.68:1) */
+  --color-footer-text: var(--palette-gray-600); /* 주소, 메뉴 링크, 소셜 아이콘 (대비 7.23:1) */
+  --color-footer-meta: var(--palette-gray-600); /* 저작권·약관·안내문 */
+  --color-footer-line: var(--palette-gray-300); /* 구분선 */
+  --color-check: var(
+    --palette-primary-500
+  ); /* 체크 아이콘 (그래픽, 흰 배경 대비 2.35:1 → 옆 글자가 같은 뜻을 전하므로 장식 취급) */
   --color-primary: var(--palette-primary-300); /* 주 버튼 (헤더 Try a demo, 두 테마 같음) */
   --color-primary-hover: var(--palette-primary-400); /* 시안에 hover 없음 → 직접 정함 */
   --color-on-primary: var(--palette-secondary-900); /* 주 버튼 글자 (대비 7.8:1) */
-  --color-focus-ring: initial; /* TODO: 배경 대비 3:1 이상 */
+  --color-focus-ring: var(--palette-primary-700); /* 시안 없음, 직접 정함: 흰 배경 대비 5.73:1 */
 
   /* 상단 배너 (docs/sections/announcement.md)
    * 시안 값은 Secondary 500(#6E8E54)이지만 흰 14px 글자 대비 3.71:1로 AA(4.5:1) 미달.
@@ -273,8 +306,19 @@
   /* 모바일 메뉴 패널 (시안 없음, 직접 설계: docs/sections/mobile-menu.md) */
   --color-menu-bg: var(--palette-secondary-800);
 
-  /* TODO: 히어로 섹션을 읽은 뒤 실제 그라데이션으로 교체. 지금은 헤더 확인용 임시 단색 */
-  --gradient-hero: var(--palette-secondary-800);
+  /* 히어로 (docs/sections/hero.md)
+   * 배경 바탕색은 모바일 시안 값. 빛 번짐·곡선 장식은 SVG 이미지로 위에 얹는다 (사용자 내보내기 대기) */
+  --color-hero-bg: var(--palette-secondary-800);
+  --color-hero-title-from: var(--palette-white); /* 제목 글자 그라데이션 시작 */
+  --color-hero-title-to: rgb(255 255 255 / 0.67); /* 제목 글자 그라데이션 끝 */
+  /* 배지 (--badge-pill-light): 시안에서 테마 따라 색이 바뀐다. 히어로는 항상 어두운 배경이라 on-dark로 고정 (hero.css) */
+  --color-badge-on-dark-bg: rgb(255 255 255 / 0.13);
+  --color-badge-on-dark-border: rgb(255 255 255 / 0.12);
+  --color-badge-on-dark-text: var(--palette-white);
+  --color-badge-bg: rgb(0 0 0 / 0.13);
+  --color-badge-border: rgb(0 0 0 / 0.12);
+  --color-badge-text: var(--palette-secondary-800); /* 대비 7.52:1 */
+  --color-brand-card-bg: rgb(255 255 255 / 0.11); /* 떠 있는 로고 카드 */
 }
 
 /* ============================================================
@@ -288,36 +332,142 @@
   :root:not([data-theme='light']) {
     color-scheme: dark;
 
-    --color-bg: initial; /* TODO */
+    --color-bg: var(--palette-gray-950); /* 시안 다크 페이지 배경 */
+
     --color-bg-subtle: initial; /* TODO */
+
     --color-surface: initial; /* TODO */
-    --color-text: initial; /* TODO */
-    --color-text-muted: initial; /* TODO */
-    --color-border: initial; /* TODO */
-    --color-focus-ring: initial; /* TODO */
+
+    --color-surface-muted: var(--palette-gray-900);
+
+    --color-heading: var(--palette-secondary-50);
+
+    --color-heading-sub: var(--palette-gray-500); /* 36px 큰 글자, 대비 4.16:1 (3:1 이상) */
+
+    --color-eyebrow: var(--palette-primary-500); /* 대비 8.55:1 */
+
+    --color-text: var(--palette-gray-50);
+
+    --color-text-muted: var(
+      --palette-gray-500
+    ); /* 대비 4.16:1 AA 미달이지만 시안 색 유지 (사용자 결정, 2026-12-08) */
+
+    --color-checklist-text: var(--palette-gray-500); /* 위와 같음 (시안 색 유지) */
+
+    --color-border: var(--palette-gray-700);
+
+    --color-divider-strong: var(--palette-gray-500);
+
+    --color-divider: var(--palette-gray-800);
+
+    --color-partners-text: var(--palette-gray-50); /* 시안 다크: 앞부분이 밝다 */
+
+    --color-partners-strong: var(--palette-gray-400); /* 시안 다크: 뒷부분이 어둡다 (대비 7.93:1) */
+
+    --color-pricing-sub: var(--palette-gray-400);
+
+    --color-pricing-plan: var(--palette-gray-50);
+
+    --color-pricing-strong: var(--palette-gray-50);
+
+    --color-pricing-line: var(--palette-gray-800);
+
+    --color-pricing-stripe: var(--palette-gray-900);
+
+    --color-footer-bg: var(--palette-gray-900);
+
+    --color-footer-heading: var(--palette-secondary-50);
+
+    --color-footer-text: var(--palette-gray-400); /* 대비 6.99:1 */
+
+    --color-footer-meta: var(
+      --palette-gray-500
+    ); /* 12px 글자 대비 3.67:1 — AA 미달이지만 시안 색 유지 (사용자 결정, 2026-12-08) */
+
+    --color-footer-line: var(--palette-gray-800);
+
+    --color-focus-ring: var(--palette-primary-300); /* 직접 정함 */
+
+    --color-badge-bg: var(--color-badge-on-dark-bg);
+
+    --color-badge-border: var(--color-badge-on-dark-border);
+
+    --color-badge-text: var(--color-badge-on-dark-text);
 
     --color-announcement-bg: var(--palette-gray-700); /* 시안 다크 배너 (대비 10.3:1) */
     --color-menu-bg: var(--palette-gray-900); /* 직접 설계 */
 
-    /* TODO: 히어로 섹션을 읽은 뒤 실제 그라데이션으로 교체 (임시 단색) */
-    --gradient-hero: var(--palette-secondary-950);
+    --color-hero-bg: var(--palette-gray-900); /* 모바일 시안 다크 */
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --color-bg: initial; /* TODO */
+  --color-bg: var(--palette-gray-950); /* 시안 다크 페이지 배경 */
+
   --color-bg-subtle: initial; /* TODO */
+
   --color-surface: initial; /* TODO */
-  --color-text: initial; /* TODO */
-  --color-text-muted: initial; /* TODO */
-  --color-border: initial; /* TODO */
-  --color-focus-ring: initial; /* TODO */
+
+  --color-surface-muted: var(--palette-gray-900);
+
+  --color-heading: var(--palette-secondary-50);
+
+  --color-heading-sub: var(--palette-gray-500); /* 36px 큰 글자, 대비 4.16:1 (3:1 이상) */
+
+  --color-eyebrow: var(--palette-primary-500); /* 대비 8.55:1 */
+
+  --color-text: var(--palette-gray-50);
+
+  --color-text-muted: var(
+    --palette-gray-500
+  ); /* 대비 4.16:1 AA 미달이지만 시안 색 유지 (사용자 결정, 2026-12-08) */
+
+  --color-checklist-text: var(--palette-gray-500); /* 위와 같음 (시안 색 유지) */
+
+  --color-border: var(--palette-gray-700);
+
+  --color-divider-strong: var(--palette-gray-500);
+
+  --color-divider: var(--palette-gray-800);
+
+  --color-partners-text: var(--palette-gray-50); /* 시안 다크: 앞부분이 밝다 */
+
+  --color-partners-strong: var(--palette-gray-400); /* 시안 다크: 뒷부분이 어둡다 (대비 7.93:1) */
+
+  --color-pricing-sub: var(--palette-gray-400);
+
+  --color-pricing-plan: var(--palette-gray-50);
+
+  --color-pricing-strong: var(--palette-gray-50);
+
+  --color-pricing-line: var(--palette-gray-800);
+
+  --color-pricing-stripe: var(--palette-gray-900);
+
+  --color-footer-bg: var(--palette-gray-900);
+
+  --color-footer-heading: var(--palette-secondary-50);
+
+  --color-footer-text: var(--palette-gray-400); /* 대비 6.99:1 */
+
+  --color-footer-meta: var(
+    --palette-gray-500
+  ); /* 12px 글자 대비 3.67:1 — AA 미달이지만 시안 색 유지 (사용자 결정, 2026-12-08) */
+
+  --color-footer-line: var(--palette-gray-800);
+
+  --color-focus-ring: var(--palette-primary-300); /* 직접 정함 */
+
+  --color-badge-bg: var(--color-badge-on-dark-bg);
+
+  --color-badge-border: var(--color-badge-on-dark-border);
+
+  --color-badge-text: var(--color-badge-on-dark-text);
 
   --color-announcement-bg: var(--palette-gray-700); /* 시안 다크 배너 (대비 10.3:1) */
   --color-menu-bg: var(--palette-gray-900); /* 직접 설계 */
 
-  /* TODO: 히어로 섹션을 읽은 뒤 실제 그라데이션으로 교체 (임시 단색) */
-  --gradient-hero: var(--palette-secondary-950);
+  --color-hero-bg: var(--palette-gray-900); /* 모바일 시안 다크 */
 }

@@ -47,3 +47,11 @@
 .button--outline-light:hover {
   background-color: var(--color-on-hero-hover);
 }
+
+/* 큰 버튼: 히어로 CTA (시안 높이 54, 안쪽 여백 15/25, 글자 16/24) */
+.button--lg {
+  min-height: 3.375rem; /* 54px */
+  padding: calc(0.9375rem - var(--button-border)) calc(1.5625rem - var(--button-border));
+  font-size: var(--text-base);
+  line-height: var(--text-base-line);
+}

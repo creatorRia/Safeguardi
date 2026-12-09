@@ -87,33 +87,440 @@
 
     <main id="main" tabindex="-1">
       <!-- 히어로: 페이지 유일한 h1 + 초록 그라데이션 + 대시보드 화면 -->
-      <section class="hero" id="hero">
-        <div class="hero__inner container"></div>
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero__inner container">
+          <!-- 배지: 시안에 화살표가 있지만 이동할 곳이 없어 링크가 아닌 글자로 둔다 (docs/sections/hero.md) -->
+          <p class="badge">
+            <span>We release now v <strong>1.8</strong></span>
+            <span class="icon icon--chevron-right" aria-hidden="true"></span>
+          </p>
+          <h1 class="hero__title" id="hero-title">Protecting Your Entire Company with AI</h1>
+          <p class="hero__description">
+            Protect company-wide data in cyberspace in real time, through rigorous screening with
+            the help of AI minimizing human error
+          </p>
+          <a class="button button--primary button--lg hero__cta" href="#pricing">Getting started</a>
+          <!-- TODO: 떠 있는 로고 카드 3개(AWS·OpenAI·Shopify, 장식 alt="") — docs/assets-request.md 4~6 -->
+          <!-- TODO: 대시보드 이미지(<picture>) — docs/assets-request.md 7~8, 위치는 docs/sections/hero.md -->
+        </div>
       </section>
 
-      <!-- 기능 소개 1: h2 -->
-      <section class="feature" id="why-us">
-        <div class="feature__inner container"></div>
+      <!-- 기능 소개 1 (docs/sections/feature.md): 데스크톱에서 그림 왼쪽 · 글 오른쪽 -->
+      <section class="feature" id="why-us" aria-labelledby="why-us-title">
+        <div class="feature__inner container">
+          <!-- TODO: 그림(차트 카드) 이미지 라이트·다크 — docs/assets-request.md 9~10. 그동안 빈 상자 -->
+          <div class="feature__media" aria-hidden="true"></div>
+          <div class="feature__body feature__body--split">
+            <div class="feature__header">
+              <p class="feature__eyebrow">Why Us</p>
+              <h2 class="feature__title" id="why-us-title">
+                One Platform.
+                <span class="feature__title-sub">Three Reasons to Believe.</span>
+              </h2>
+            </div>
+            <div class="feature__content">
+              <p class="feature__text">
+                In the battle against ever-evolving cyber threats, we need to act faster and smarter
+                than what’s possible with human-powered technology. SafeguardI is autonomous
+                cybersecurity built for what’s next.
+              </p>
+              <div class="feature__divider" aria-hidden="true"></div>
+              <ul class="checklist checklist--lg">
+                <li class="checklist__item">Best-in-Class Technology</li>
+                <li class="checklist__item">Industry Recognition &amp; Results</li>
+                <li class="checklist__item">Measurable performance advantage</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <!-- 기능 소개 2: h2 (레이아웃 반전 여부는 시안 확인 후 modifier로 처리) -->
-      <section class="feature" id="features">
-        <div class="feature__inner container"></div>
+      <!-- 기능 소개 2: 데스크톱에서 글 왼쪽 · 그림 오른쪽 (--reverse) -->
+      <section class="feature feature--reverse" id="features" aria-labelledby="features-title">
+        <div class="feature__inner container">
+          <!-- TODO: 그림(연결 다이어그램) 이미지 라이트·다크 — docs/assets-request.md 11~12. 그동안 빈 상자 -->
+          <div class="feature__media" aria-hidden="true"></div>
+          <div class="feature__body">
+            <div class="feature__header">
+              <p class="feature__eyebrow">Features</p>
+              <h2 class="feature__title" id="features-title">
+                Let’s check the great features
+                <span class="feature__title-sub">Powered by Open AI</span>
+              </h2>
+            </div>
+            <p class="feature__text">
+              SafeguardI works by securely connecting with the tools you already use to run your
+              business with advanced features powered by AI.
+            </p>
+            <ul class="checklist checklist--bordered">
+              <li class="checklist__item">
+                <span><strong>Access real-time financing</strong> with live data connections</span>
+              </li>
+              <li class="checklist__item">
+                <span
+                  ><strong>Sync billing, banking, and accounting</strong> in just a few clicks</span
+                >
+              </li>
+              <li class="checklist__item">
+                <span><strong>Bank-level security</strong> and SOC2 certified</span>
+              </li>
+            </ul>
+            <!-- 배지: 이동할 곳이 없어 링크가 아닌 글자로 둔다 (docs/sections/feature.md) -->
+            <p class="badge">
+              <span>View more features</span>
+              <span class="icon icon--chevron-right" aria-hidden="true"></span>
+            </p>
+          </div>
+        </div>
       </section>
 
-      <!-- 신뢰 기업 로고: h2 (시안에 제목이 없으면 sr-only 제목) + 로고 목록 ul -->
-      <section class="partners" id="customers">
-        <div class="partners__inner container"></div>
+      <!-- 신뢰 기업 로고 (docs/sections/partners.md): 시안의 문장을 그대로 h2로 쓴다 -->
+      <section class="partners" id="customers" aria-labelledby="customers-title">
+        <div class="partners__inner container">
+          <h2 class="partners__title" id="customers-title">
+            It has been trusted by a wide range of companies, from
+            <strong class="partners__title-strong">startups to established companies.</strong>
+          </h2>
+          <!-- TODO: 로고 그림 라이트·다크 — docs/assets-request.md 14~15.
+               받으면 <span>을 <img alt="회사 이름" width="157" height="85" loading="lazy" decoding="async">로 바꾼다 -->
+          <ul class="partners__list">
+            <li class="partners__item"><span class="partners__logo">Autodesk</span></li>
+            <li class="partners__item"><span class="partners__logo">Samsung</span></li>
+            <li class="partners__item"><span class="partners__logo">Naver</span></li>
+            <li class="partners__item"><span class="partners__logo">Pandora</span></li>
+            <li class="partners__item"><span class="partners__logo">McKesson</span></li>
+            <li class="partners__item"><span class="partners__logo">Politico</span></li>
+            <li class="partners__item"><span class="partners__logo">Sysco</span></li>
+            <li class="partners__item"><span class="partners__logo">flex</span></li>
+            <li class="partners__item"><span class="partners__logo">Shutterfly</span></li>
+            <li class="partners__item"><span class="partners__logo">havas</span></li>
+            <li class="partners__item"><span class="partners__logo">Cengage</span></li>
+            <li class="partners__item"><span class="partners__logo">Hitachi</span></li>
+          </ul>
+        </div>
       </section>
 
-      <!-- 요금제 비교: h2 + <table> (caption, thead/th scope 사용) -->
-      <section class="pricing" id="pricing">
-        <div class="pricing__inner container"></div>
+      <!-- 요금제 비교 (docs/sections/pricing.md)
+           768px 이상은 표, 767px 이하는 카드. 요금 정보를 고칠 때는 표와 카드 두 곳을 함께 고친다 -->
+      <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+        <div class="pricing__inner container">
+          <div class="pricing__header">
+            <p class="pricing__eyebrow">Pricing</p>
+            <h2 class="pricing__title" id="pricing-title">
+              SafeguardI for free with your whole team
+              <span class="pricing__title-sub">Upgrade for unlimited access</span>
+            </h2>
+          </div>
+
+          <!-- TODO: 버튼 이동할 곳이 시안에 없다 (가입·문의 페이지 정해지면 href 교체) -->
+          <!-- 768px 이상: 비교표. 플랜 머리는 두 줄 (1줄 이름 = 열 제목, 2줄 설명·버튼) -->
+          <table class="pricing__table">
+            <caption class="sr-only">
+              요금제별 기능 비교
+            </caption>
+            <thead>
+              <tr>
+                <td rowspan="2"></td>
+                <th scope="col"><span class="pricing__plan-name">Free</span></th>
+                <th scope="col"><span class="pricing__plan-name">Standard</span></th>
+                <th scope="col">
+                  <span class="pricing__plan-name"
+                    >Premium <span class="pricing__tag">Plus</span></span
+                  >
+                </th>
+              </tr>
+              <tr>
+                <td>
+                  <p class="pricing__plan-desc">
+                    Starting with the free one can already experience the security features of
+                    SafeguardI
+                  </p>
+                  <a class="button button--primary button--lg pricing__cta" href="#"
+                    >Get started – for free</a
+                  >
+                </td>
+                <td>
+                  <p class="pricing__plan-desc">
+                    Start with the standard one to experience paid features from SafeguardI
+                  </p>
+                  <a class="button button--primary button--lg pricing__cta" href="#">Get started</a>
+                </td>
+                <td>
+                  <p class="pricing__plan-desc">
+                    Upgrade to premium plan and get all access features from SafeguardI
+                  </p>
+                  <a class="button button--primary button--lg pricing__cta" href="#">Get started</a>
+                </td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Members</th>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">File upload size</th>
+                <td><span class="sr-only">미포함</span></td>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">File upload volume</th>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Issues (excluding Archive)</th>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+                <td><span class="sr-only">미포함</span></td>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Issues, projects and cycles</th>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+                <td><span class="sr-only">미포함</span></td>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Integrations</th>
+                <td><span class="sr-only">미포함</span></td>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">API and Webhook access</th>
+                <td><span class="sr-only">미포함</span></td>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+                <td>
+                  <span class="pricing__check" aria-hidden="true"></span
+                  ><span class="sr-only">포함</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- 767px 이하: 플랜별 카드 (포함 기능만) -->
+          <ul class="pricing__cards">
+            <li class="pricing__card">
+              <div class="pricing__card-head">
+                <h3 class="pricing__plan-name">Free</h3>
+                <p class="pricing__plan-desc">
+                  Starting with the free one can already experience the security features of
+                  SafeguardI
+                </p>
+                <a class="button button--primary button--lg pricing__cta" href="#"
+                  >Get started – for free</a
+                >
+              </div>
+              <div>
+                <p class="pricing__card-label">Features:</p>
+                <ul class="pricing__card-list">
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>Members
+                  </li>
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>File upload volume
+                  </li>
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>Issues (excluding
+                    Archive)
+                  </li>
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>Issues, projects and
+                    cycles
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="pricing__card">
+              <div class="pricing__card-head">
+                <h3 class="pricing__plan-name">Standard</h3>
+                <p class="pricing__plan-desc">
+                  Start with the standard one to experience paid features from SafeguardI
+                </p>
+                <a class="button button--primary button--lg pricing__cta" href="#">Get started</a>
+              </div>
+              <div>
+                <p class="pricing__card-label">Features:</p>
+                <ul class="pricing__card-list">
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>Members
+                  </li>
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>File upload size
+                  </li>
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>File upload volume
+                  </li>
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>Integrations
+                  </li>
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>API and Webhook access
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="pricing__card">
+              <div class="pricing__card-head">
+                <h3 class="pricing__plan-name">Premium <span class="pricing__tag">Plus</span></h3>
+                <p class="pricing__plan-desc">
+                  Upgrade to premium plan and get all access features from SafeguardI
+                </p>
+                <a class="button button--primary button--lg pricing__cta" href="#">Get started</a>
+              </div>
+              <div>
+                <p class="pricing__card-label">Features:</p>
+                <ul class="pricing__card-list">
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>Members
+                  </li>
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>File upload size
+                  </li>
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>File upload volume
+                  </li>
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>Issues (excluding
+                    Archive)
+                  </li>
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>Issues, projects and
+                    cycles
+                  </li>
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>Integrations
+                  </li>
+                  <li class="pricing__card-item">
+                    <span class="pricing__check" aria-hidden="true"></span>API and Webhook access
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
       </section>
     </main>
 
+    <!-- 바닥글 (docs/sections/footer.md)
+         TODO: 이동할 페이지가 시안에 없는 링크는 href="#" — 페이지가 정해지면 교체 -->
     <footer class="site-footer">
-      <div class="site-footer__inner container"></div>
+      <div class="site-footer__inner container">
+        <div class="site-footer__top">
+          <div class="site-footer__brand">
+            <p class="site-footer__logo">SafeguardI</p>
+            <!-- 시안 라이트·다크 주소가 달라 다크 문구를 쓰고 빠진 띄어쓰기를 쉼표로 채움 (docs/sections/footer.md) -->
+            <address class="site-footer__address">
+              SafeguardI Business Corporation, 61 5th Avenue, 9th Floor, New York, NY 10065 USA
+            </address>
+          </div>
+          <nav class="site-footer__nav" aria-label="바닥글 메뉴">
+            <div class="site-footer__group">
+              <h2 class="site-footer__heading" id="footer-company">Company</h2>
+              <ul class="site-footer__list" aria-labelledby="footer-company">
+                <li><a href="#">About</a></li>
+                <li><a href="#customers">Customers</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+              </ul>
+            </div>
+            <div class="site-footer__group">
+              <h2 class="site-footer__heading" id="footer-resources">Resources</h2>
+              <ul class="site-footer__list" aria-labelledby="footer-resources">
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Partnerships</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Changelog</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <div class="site-footer__legal">
+            <div class="site-footer__meta">
+              <p><small>&copy;2024 SafeguardI Technologies Inc.</small></p>
+              <ul class="site-footer__meta-links">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Responsible Disclosure</a></li>
+                <li><a href="#">Terms of use</a></li>
+              </ul>
+            </div>
+            <p>
+              SafeguardI is a trademark or registered trademark of SafeguardI Technologies Inc.
+              Other trademarks are the property of their respective owners. Unless otherwise
+              indicated, use of third-party logos does not imply endorsement, sponsorship, or
+              affiliation with SafeguardI.
+            </p>
+          </div>
+          <!-- TODO: GitHub·Slack 아이콘 — docs/assets-request.md 17~18. 그동안 회색 네모 -->
+          <ul class="site-footer__social">
+            <li>
+              <a class="site-footer__social-link" href="#">
+                <span class="site-footer__social-icon" aria-hidden="true"></span>
+                <span class="sr-only">GitHub</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social-link" href="#">
+                <span class="site-footer__social-icon" aria-hidden="true"></span>
+                <span class="sr-only">Slack</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </footer>
 
     <script type="module" src="/src/main.js"></script>

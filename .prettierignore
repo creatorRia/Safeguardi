@@ -2,3 +2,6 @@ dist
 node_modules
 package-lock.json
 public
+
+# Figma Copy as code 원본 (가공하지 않고 보관)
+docs/figma-css/

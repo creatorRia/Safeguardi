@@ -1,0 +1,261 @@
+/* 출처: Figma Mockup > Landingpage Safeguardi Mobile (라이트) > --customers-section-mobile, Copy as code > CSS (all layers), 2026-12-08 */
+/* --customers-section-mobile */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+flex-wrap: wrap;
+justify-content: center;
+align-items: flex-start;
+align-content: flex-start;
+padding: 0px;
+gap: 16px;
+
+position: absolute;
+width: 345px;
+height: 796px;
+left: 24px;
+top: 2511.51px;
+
+
+
+/* It has been trusted by a wide range of companies, from startups to established companies. */
+
+width: 345px;
+height: 96px;
+
+/* text-xl/medium */
+font-family: 'SF Pro Display';
+font-style: normal;
+font-weight: 500;
+font-size: 20px;
+line-height: 32px;
+/* or 160% */
+text-align: center;
+
+color: #6B7280;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 1;
+
+
+/* brand-customer-list */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+flex-wrap: wrap;
+align-items: flex-start;
+align-content: flex-start;
+padding: 0px;
+gap: 8px;
+
+width: 355px;
+height: 684px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* brand-customer */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+flex-wrap: wrap;
+align-items: flex-end;
+align-content: flex-end;
+padding: 0px;
+gap: 41px;
+
+width: 355px;
+height: 338px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* image 12 */
+
+width: 157px;
+height: 86px;
+
+background: url(image.png);
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* image 13 */
+
+width: 157px;
+height: 85px;
+
+background: url(image.png);
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* image 14 */
+
+width: 157px;
+height: 85px;
+
+background: url(image.png);
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* image 15 */
+
+width: 157px;
+height: 85px;
+
+background: url(image.png);
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* image 16 */
+
+width: 157px;
+height: 85px;
+
+background: url(image.png);
+
+/* Inside auto layout */
+flex: none;
+order: 4;
+flex-grow: 0;
+
+
+/* image 17 */
+
+width: 157px;
+height: 85px;
+
+background: url(image.png);
+
+/* Inside auto layout */
+flex: none;
+order: 5;
+flex-grow: 0;
+
+
+/* brand-customer */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+flex-wrap: wrap;
+align-items: flex-end;
+align-content: flex-end;
+padding: 0px;
+gap: 41px;
+
+width: 355px;
+height: 338px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* image 12 */
+
+width: 157px;
+height: 86px;
+
+background: url(image.png);
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* image 13 */
+
+width: 157px;
+height: 85px;
+
+background: url(image.png);
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* image 14 */
+
+width: 157px;
+height: 85px;
+
+background: url(image.png);
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* image 15 */
+
+width: 157px;
+height: 85px;
+
+background: url(image.png);
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* image 16 */
+
+width: 157px;
+height: 85px;
+
+background: url(image.png);
+
+/* Inside auto layout */
+flex: none;
+order: 4;
+flex-grow: 0;
+
+
+/* image 17 */
+
+width: 157px;
+height: 85px;
+
+background: url(image.png);
+
+/* Inside auto layout */
+flex: none;
+order: 5;
+flex-grow: 0;

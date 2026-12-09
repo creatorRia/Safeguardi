@@ -1,0 +1,954 @@
+/* ì¶œì²˜: Figma Copy as code > CSS (all layers), Components '--section-page-mobile' Theme=Light-mode, Section=Why-us, 2026-12-08 */
+/* Theme=Light-mode, Section=Why-us */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+flex-wrap: wrap;
+align-items: flex-start;
+align-content: flex-start;
+padding: 0px;
+gap: 32px;
+
+position: absolute;
+width: 345px;
+height: 728.85px;
+left: 23px;
+top: calc(50% - 728.85px/2 - 497px);
+
+
+
+/* Image */
+
+width: 345px;
+height: 307.85px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* content */
+
+position: absolute;
+width: 345px;
+height: 307.85px;
+left: 0px;
+top: 0px;
+
+
+
+/* BG */
+
+position: absolute;
+width: 345px;
+height: 307.85px;
+left: 0px;
+top: 0px;
+
+background: #F3F4F6;
+border-radius: 11.7949px;
+
+
+/* Get daily reports on email & stay updated always. */
+
+position: absolute;
+width: 228.23px;
+height: 45px;
+left: 20.64px;
+top: 23.59px;
+
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 600;
+font-size: 16.5128px;
+line-height: 22px;
+/* or 136% */
+letter-spacing: -0.294872px;
+
+/* Base/02 */
+color: #090914;
+
+
+
+/* Chart 3 */
+
+position: absolute;
+width: 304.9px;
+height: 194.62px;
+left: 20.64px;
+top: 92px;
+
+
+
+/* BG */
+
+position: absolute;
+width: 304.9px;
+height: 194.62px;
+left: 20.64px;
+top: 92px;
+
+/* Colors / White / 100% */
+background: #FFFFFF;
+box-shadow: 0px 1.17949px 3.53846px rgba(0, 0, 0, 0.06);
+border-radius: 5.89744px;
+
+
+/* Sort */
+
+position: absolute;
+width: 64.28px;
+height: 11px;
+left: 241.79px;
+top: 106.15px;
+
+
+
+/* Last 7 Days */
+
+position: absolute;
+width: 49.78px;
+height: 11px;
+left: 241.79px;
+top: 106.15px;
+
+font-family: 'Plus Jakarta Sans';
+font-style: normal;
+font-weight: 500;
+font-size: 7.07692px;
+line-height: 11px;
+/* identical to box height, or 150% */
+text-align: right;
+
+/* gray/500 */
+color: #71717A;
+
+
+
+/* Icon */
+
+position: absolute;
+width: 8.85px;
+height: 8.26px;
+left: 297.23px;
+top: 107.92px;
+
+
+
+/* Icon/Outline/cheveron-down */
+
+position: absolute;
+width: 8.85px;
+height: 8.26px;
+left: 297.23px;
+top: 107.92px;
+
+
+
+/* Icon */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 37.5%;
+bottom: 33.33%;
+
+/* gray/400 */
+border: 0.884615px solid #A1A1AA;
+
+
+/* Google */
+
+position: absolute;
+left: 11.39%;
+right: 11.28%;
+top: 34.07%;
+bottom: 63.18%;
+
+
+
+/* Elements / Line / Horizontal */
+
+position: absolute;
+width: 266.01px;
+height: 2.95px;
+left: 39.31px;
+top: 265.38px;
+
+
+
+/* Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* gray/100 */
+background: #F4F4F5;
+border-radius: 42.1667px;
+
+
+/* Title */
+
+position: absolute;
+width: 33.45px;
+height: 13px;
+left: 39.31px;
+top: 248.28px;
+
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 500;
+font-size: 7.66667px;
+line-height: 12px;
+/* identical to box height, or 162% */
+
+/* gray/900 */
+color: #18181B;
+
+
+
+/* Digits */
+
+position: absolute;
+width: 59.11px;
+height: 13px;
+left: 246.98px;
+top: 248.87px;
+
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 500;
+font-size: 7.66667px;
+line-height: 12px;
+/* identical to box height, or 162% */
+text-align: right;
+
+/* gray/900 */
+color: #18181B;
+
+
+
+/* Elements / Line / Horizontal */
+
+position: absolute;
+width: 22.56px;
+height: 2.95px;
+left: 39.31px;
+top: 265.38px;
+
+
+
+/* Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #5BBF23;
+border-radius: 42.1667px;
+
+
+/* Twitter */
+
+position: absolute;
+left: 11.39%;
+right: 11.28%;
+top: 29.37%;
+bottom: 67.88%;
+
+
+
+/* Elements / Line / Horizontal */
+
+position: absolute;
+width: 266.01px;
+height: 2.95px;
+left: 39.31px;
+top: 231.18px;
+
+
+
+/* Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* gray/100 */
+background: #F4F4F5;
+border-radius: 42.1667px;
+
+
+/* Title */
+
+position: absolute;
+width: 62.22px;
+height: 13px;
+left: 39.31px;
+top: 214.08px;
+
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 500;
+font-size: 7.66667px;
+line-height: 12px;
+/* identical to box height, or 162% */
+
+/* gray/900 */
+color: #18181B;
+
+
+
+/* Digits */
+
+position: absolute;
+width: 59.11px;
+height: 13px;
+left: 246.98px;
+top: 214.67px;
+
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 500;
+font-size: 7.66667px;
+line-height: 12px;
+/* identical to box height, or 162% */
+text-align: right;
+
+/* gray/900 */
+color: #18181B;
+
+
+
+/* Elements / Line / Horizontal */
+
+position: absolute;
+width: 59.11px;
+height: 2.95px;
+left: 39.31px;
+top: 231.18px;
+
+
+
+/* Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #5BBF23;
+border-radius: 42.1667px;
+
+
+/* Facebook */
+
+position: absolute;
+left: 11.39%;
+right: 11.28%;
+top: 24.68%;
+bottom: 72.56%;
+
+
+
+/* Elements / Line / Horizontal */
+
+position: absolute;
+width: 266.01px;
+height: 2.95px;
+left: 39.31px;
+top: 196.97px;
+
+
+
+/* Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* gray/100 */
+background: #F4F4F5;
+border-radius: 42.1667px;
+
+
+/* Title */
+
+position: absolute;
+width: 38.11px;
+height: 13px;
+left: 39.31px;
+top: 179.87px;
+
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 500;
+font-size: 7.66667px;
+line-height: 12px;
+/* identical to box height, or 162% */
+
+/* gray/900 */
+color: #18181B;
+
+
+
+/* Digits */
+
+position: absolute;
+width: 45.89px;
+height: 13px;
+left: 260.2px;
+top: 180.46px;
+
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 500;
+font-size: 7.66667px;
+line-height: 12px;
+/* identical to box height, or 162% */
+text-align: right;
+
+/* gray/900 */
+color: #18181B;
+
+
+
+/* Elements / Line / Horizontal */
+
+position: absolute;
+width: 115.23px;
+height: 2.95px;
+left: 39.31px;
+top: 196.9px;
+
+transform: matrix(1, 0, 0, 1, 0, 0);
+
+
+/* Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #5BBF23;
+border-radius: 42.1667px;
+transform: matrix(1, 0, 0, 1, 0, 0);
+
+
+/* Instagram */
+
+position: absolute;
+left: 11.39%;
+right: 11.28%;
+top: 19.99%;
+bottom: 77.26%;
+
+
+
+/* Title */
+
+position: absolute;
+width: 30.33px;
+height: 13px;
+left: 39.31px;
+top: 145.67px;
+
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 500;
+font-size: 7.66667px;
+line-height: 12px;
+/* identical to box height, or 162% */
+
+/* gray/900 */
+color: #18181B;
+
+
+
+/* Elements / Line / Horizontal */
+
+position: absolute;
+width: 266.01px;
+height: 2.95px;
+left: 39.31px;
+top: 162.77px;
+
+
+
+/* Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* gray/100 */
+background: #F4F4F5;
+border-radius: 42.1667px;
+
+
+/* Elements / Line / Horizontal */
+
+position: absolute;
+width: 143.12px;
+height: 2.95px;
+left: 39.31px;
+top: 162.77px;
+
+
+
+/* Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #5BBF23;
+border-radius: 42.1667px;
+
+
+/* Digits */
+
+position: absolute;
+width: 54.45px;
+height: 13px;
+left: 251.65px;
+top: 146.26px;
+
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 500;
+font-size: 7.66667px;
+line-height: 12px;
+/* identical to box height, or 162% */
+text-align: right;
+
+/* gray/900 */
+color: #18181B;
+
+
+
+/* Text */
+
+position: absolute;
+width: 91px;
+height: 17px;
+left: 39.31px;
+top: 103.21px;
+
+font-family: 'Poppins';
+font-style: normal;
+font-weight: 600;
+font-size: 9.4359px;
+line-height: 17px;
+/* identical to box height, or 175% */
+letter-spacing: -0.117949px;
+
+/* Base/02 */
+color: #090914;
+
+
+
+/* text */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 16px;
+
+width: 345px;
+height: 389px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 1;
+
+
+/* header-title-section */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+
+width: 345px;
+height: 100px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Why Us */
+
+width: 58px;
+height: 24px;
+
+/* text-base/regular */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+text-align: center;
+
+color: #5BBF23;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* One Platform. Three Reasons to Believe. */
+
+width: 266px;
+height: 76px;
+
+/* text-2xl/medium */
+font-family: 'SF Pro Display';
+font-style: normal;
+font-weight: 500;
+font-size: 24px;
+line-height: 38px;
+/* or 158% */
+
+color: #182013;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* content */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 32px;
+
+width: 345px;
+height: 273px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* In the battle against ever-evolving cyber threats, we need to act faster and smarter than what¡¯s possible with human-powered technology. SafeguardI is autonomous cybersecurity built for what¡¯s next. */
+
+width: 345px;
+height: 110px;
+
+/* text-sm/regular */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 22px;
+/* or 157% */
+
+color: #4B5563;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* line */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 0px;
+gap: 10px;
+
+width: 345px;
+height: 1px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Rectangle 2 */
+
+width: 59px;
+height: 1px;
+
+background: #030712;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Rectangle 1 */
+
+width: 276px;
+height: 1px;
+
+background: #D1D5DB;
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 1;
+
+
+/* itemes */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 13px;
+
+width: 345px;
+height: 98px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* item-check */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 27px;
+
+width: 345px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.38%;
+right: 9.38%;
+top: 9.38%;
+bottom: 9.38%;
+
+background: #5BBF23;
+
+
+/* Best-in-Class Technology */
+
+width: 195px;
+height: 24px;
+
+/* text-base/regular */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+
+color: #111827;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* item-check */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 27px;
+
+width: 345px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.38%;
+right: 9.38%;
+top: 9.38%;
+bottom: 9.38%;
+
+background: #5BBF23;
+
+
+/* Industry Recognition & Results */
+
+width: 294px;
+height: 24px;
+
+/* text-base/regular */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+
+color: #111827;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 1;
+
+
+/* item-check */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 27px;
+
+width: 345px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.38%;
+right: 9.38%;
+top: 9.38%;
+bottom: 9.38%;
+
+background: #5BBF23;
+
+
+/* Measurable performance advantage */
+
+width: 294px;
+height: 24px;
+
+/* text-base/regular */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+
+color: #111827;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 1;

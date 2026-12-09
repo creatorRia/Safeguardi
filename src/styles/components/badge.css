@@ -1,0 +1,24 @@
+/*
+ * badge: 시안 Components의 --badge-pill-light (알약 모양 라벨)
+ * 출처: docs/sections/hero.md, docs/sections/feature.md
+ * 색은 테마를 따른다 (라이트: 검정 반투명, 다크: 흰 반투명). 히어로는 hero.css에서 흰색으로 고정.
+ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-10);
+  /* 시안 안쪽 여백 4/12는 테두리 포함 → 테두리 1px만큼 뺀다 (button.css와 같은 이유) */
+  padding: calc(var(--space-4) - 1px) calc(var(--space-12) - 1px);
+  border: 1px solid var(--color-badge-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-badge-bg);
+  color: var(--color-badge-text);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm-line);
+  white-space: nowrap;
+  --icon-size: 1rem;
+}
+
+.badge strong {
+  font-weight: var(--font-weight-bold);
+}

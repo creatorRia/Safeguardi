@@ -1,0 +1,693 @@
+/* ì¶œì²˜: Figma Copy as code > CSS (all layers), Components '--section-page-mobile' Theme=Light-mode, Section=Features, 2026-12-08 */
+/* Theme=Light-mode, Section=Features */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+flex-wrap: wrap;
+align-items: center;
+align-content: center;
+padding: 0px;
+gap: 67px;
+
+position: absolute;
+width: 343px;
+height: 876.85px;
+left: 20px;
+top: 844px;
+
+
+
+/* Image */
+
+width: 345px;
+height: 307.85px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* BG */
+
+position: absolute;
+width: 345px;
+height: 307.85px;
+left: 0px;
+top: 0px;
+
+background: #F3F4F6;
+border-radius: 11.7949px;
+
+
+/* Group 39 */
+
+position: absolute;
+width: 235.31px;
+height: 137.41px;
+left: 54.85px;
+top: 86.1px;
+
+
+
+/* Development Illustration */
+
+position: absolute;
+width: 235.31px;
+height: 98.78px;
+left: 54.85px;
+top: 124.73px;
+
+
+
+/* Rectangle 12 */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 72.54px;
+height: 61.92px;
+left: 54.85px;
+top: 161.59px;
+
+background: #FFFFFF;
+border: 0.589744px solid #E5E7EB;
+border-radius: 9.4359px;
+
+
+/* smartphone */
+
+position: absolute;
+width: 24.77px;
+height: 24.77px;
+left: 79.03px;
+top: 180.46px;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 8.33%;
+bottom: 8.33%;
+
+border: 1.17949px solid #5BBF23;
+
+
+/* Vector */
+
+position: absolute;
+left: 50%;
+right: 49.96%;
+top: 75%;
+bottom: 25%;
+
+border: 1.17949px solid #5BBF23;
+
+
+/* Rectangle 130 */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 72.54px;
+height: 61.92px;
+left: 136.23px;
+top: 161.59px;
+
+background: #FFFFFF;
+border: 0.589744px solid #E5E7EB;
+border-radius: 9.4359px;
+
+
+/* monitor */
+
+position: absolute;
+width: 24.77px;
+height: 24.77px;
+left: 160.41px;
+top: 180.46px;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 12.5%;
+bottom: 29.17%;
+
+border: 1.17949px solid #5BBF23;
+
+
+/* Vector */
+
+position: absolute;
+left: 33.33%;
+right: 33.33%;
+top: 87.5%;
+bottom: 12.5%;
+
+border: 1.17949px solid #5BBF23;
+
+
+/* Vector */
+
+position: absolute;
+left: 50%;
+right: 50%;
+top: 70.83%;
+bottom: 12.5%;
+
+border: 1.17949px solid #5BBF23;
+
+
+/* Rectangle 131 */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 72.54px;
+height: 61.92px;
+left: 217.62px;
+top: 161.59px;
+
+background: #FFFFFF;
+border: 0.589744px solid #E5E7EB;
+border-radius: 9.4359px;
+
+
+/* globe */
+
+position: absolute;
+width: 24.77px;
+height: 24.77px;
+left: 241.79px;
+top: 180.46px;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 8.33%;
+bottom: 8.33%;
+
+border: 1.17949px solid #5BBF23;
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 50%;
+bottom: 50%;
+
+border: 1.17949px solid #5BBF23;
+
+
+/* Vector */
+
+position: absolute;
+left: 33.33%;
+right: 33.33%;
+top: 8.33%;
+bottom: 8.33%;
+
+border: 1.17949px solid #5BBF23;
+
+
+/* Group 21 --> Rectangle 130 */
+
+position: absolute;
+width: 5.31px;
+height: 36.86px;
+left: 168.67px;
+top: 124.73px;
+
+border: 1.76923px solid #CADABC;
+border-radius: 11.7949px;
+
+
+/* Group 21 --> Rectangle 12 */
+
+position: absolute;
+width: 82.56px;
+height: 36.86px;
+left: 91.41px;
+top: 124.73px;
+
+background: #37462D;
+border: 1.76923px solid #CADABC;
+
+
+/* Group 21 --> Rectangle 131 */
+
+position: absolute;
+width: 85.22px;
+height: 36.86px;
+left: 168.67px;
+top: 124.73px;
+
+border: 1.76923px solid #CADABC;
+
+
+/* Group 40 */
+
+position: absolute;
+width: 46.59px;
+height: 46.59px;
+left: 148.03px;
+top: 86.1px;
+
+
+
+/* Ellipse 1 */
+
+position: absolute;
+width: 46.59px;
+height: 46.59px;
+left: 148.03px;
+top: 86.1px;
+
+background: linear-gradient(191.1deg, #9AEC6C 5.5%, #57BD1E 92.32%);
+
+
+/* Vector */
+
+position: absolute;
+width: 28.51px;
+height: 28.9px;
+left: calc(50% - 28.51px/2 - 0.37px);
+top: calc(50% - 28.9px/2 - 329.03px);
+
+background: #F1FCE9;
+
+
+/* text */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 32px;
+
+width: 343px;
+height: 502px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 1;
+
+
+/* header-title-section */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+
+width: 343px;
+height: 100px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Features */
+
+width: 66px;
+height: 24px;
+
+/* text-base/regular */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+/* identical to box height, or 150% */
+text-align: center;
+
+color: #5BBF23;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Let¡¯s check the great features Powered by Open AI */
+
+width: 304px;
+height: 76px;
+
+/* text-2xl/medium */
+font-family: 'SF Pro Display';
+font-style: normal;
+font-weight: 500;
+font-size: 24px;
+line-height: 38px;
+/* or 158% */
+
+color: #182013;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* SafeguardI works by securely connecting with the tools you already use to run your business with advanced features powered by AI. */
+
+width: 343px;
+height: 66px;
+
+/* text-sm/regular */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 22px;
+/* or 157% */
+
+color: #4B5563;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* itemes */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 13px;
+
+width: 343px;
+height: 210px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* item-check */
+
+box-sizing: border-box;
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 12px 0px;
+gap: 16px;
+
+width: 343px;
+height: 68px;
+
+border-bottom: 1px solid #D1D5DB;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.38%;
+right: 9.38%;
+top: 9.38%;
+bottom: 9.38%;
+
+background: #5BBF23;
+
+
+/* Access real-time financing with live data connections */
+
+width: 303px;
+height: 44px;
+
+/* text-sm/medium */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 700;
+font-size: 14px;
+line-height: 22px;
+/* or 157% */
+
+color: #111827;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 1;
+
+
+/* item-check */
+
+box-sizing: border-box;
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 12px 0px;
+gap: 16px;
+
+width: 343px;
+height: 68px;
+
+border-bottom: 1px solid #D1D5DB;
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.38%;
+right: 9.38%;
+top: 9.38%;
+bottom: 9.38%;
+
+background: #5BBF23;
+
+
+/* Sync billing, banking, and accounting in just a few clicks */
+
+width: 303px;
+height: 44px;
+
+/* text-sm/medium */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 700;
+font-size: 14px;
+line-height: 22px;
+/* or 157% */
+
+color: #111827;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 1;
+
+
+/* item-check */
+
+box-sizing: border-box;
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 12px 0px;
+gap: 16px;
+
+width: 343px;
+height: 48px;
+
+border-bottom: 1px solid #D1D5DB;
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Frame */
+
+width: 24px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 9.38%;
+right: 9.38%;
+top: 9.38%;
+bottom: 9.38%;
+
+background: #5BBF23;
+
+
+/* Bank-level security and SOC2 certified */
+
+width: 303px;
+height: 22px;
+
+/* text-sm/medium */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 700;
+font-size: 14px;
+line-height: 22px;
+/* identical to box height, or 157% */
+
+color: #111827;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 1;
+
+
+/* --badge-pill-light */
+
+box-sizing: border-box;
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 4px 12px;
+gap: 10px;
+
+width: 184px;
+height: 30px;
+
+background: rgba(0, 0, 0, 0.13);
+border: 1px solid rgba(0, 0, 0, 0.12);
+border-radius: 100px;
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* baddge */
+
+width: 134px;
+height: 22px;
+
+/* text-sm/regular */
+font-family: 'Inter';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 22px;
+/* identical to box height, or 157% */
+text-align: center;
+
+color: #37462D;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* chevron-right */
+
+width: 16px;
+height: 16px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 34.38%;
+right: 34.38%;
+top: 18.75%;
+bottom: 18.75%;
+
+border: 1px solid #37462D;

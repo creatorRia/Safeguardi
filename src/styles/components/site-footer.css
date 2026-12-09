@@ -1,0 +1,184 @@
+/*
+ * site-footer: 페이지 바닥글
+ * 출처: docs/sections/footer.md
+ *
+ * 0 ~ 767px : 위아래로 쌓고, 아래쪽(저작권·약관·소셜)은 가운데 정렬 (모바일 시안)
+ * 768px ~   : 왼쪽 회사 정보 · 오른쪽 메뉴 2열, 아래쪽 왼쪽 정렬 + 소셜 오른쪽 (데스크톱 시안.
+ *             태블릿도 데스크톱 — docs/responsive.md)
+ */
+.site-footer {
+  /* 앞 섹션(요금제)과의 간격 (모바일 시안 90) */
+  margin-top: 5.625rem; /* 90px */
+  padding-block: var(--space-80);
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-text);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4375rem; /* 23px: 위쪽 ↔ 아래쪽 */
+}
+
+/* ── 위쪽: 회사 정보 + 메뉴 ── */
+.site-footer__top {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem; /* 56px */
+}
+
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  max-width: 18.9375rem; /* 303px */
+}
+
+/* 시안: 글자 36px인데 줄 높이 22px (글자 상자 22). 위치를 시안과 맞추려고 그대로 둔다 */
+.site-footer__logo {
+  color: var(--color-footer-heading);
+  font-family: var(--font-heading);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.375rem; /* 22px */
+}
+
+.site-footer__address {
+  font-size: var(--text-sm);
+  font-style: normal; /* <address> 기본 기울임 끄기 */
+  line-height: var(--text-sm-line);
+}
+
+.site-footer__nav {
+  display: flex;
+  gap: 7.1875rem; /* 115px */
+}
+
+.site-footer__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.site-footer__heading {
+  color: var(--color-footer-heading);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--text-xs-line);
+  text-transform: uppercase; /* HTML은 "Company"로 적어 화면 읽기 프로그램이 낱자로 읽지 않게 한다 */
+}
+
+.site-footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6875rem; /* 11px */
+  font-size: var(--text-sm);
+  line-height: var(--text-sm-line);
+}
+
+/* 시안에 hover 없음 → 직접 정함: 밑줄 */
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ── 아래쪽: 구분선 + 저작권·약관 + 소셜 ── */
+.site-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-32);
+  padding-top: var(--space-32); /* 구분선 ↔ 내용 32 */
+  border-top: 1px solid var(--color-footer-line);
+  color: var(--color-footer-meta);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs-line);
+  text-align: center;
+}
+
+/* <small>(저작권 표시용 태그)의 기본 글자 줄이기를 끈다. 시안은 약관 링크와 같은 12px */
+.site-footer__bottom small {
+  font-size: inherit;
+}
+
+.site-footer__legal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+/* 저작권 + 약관 링크: 모바일은 한 줄에 하나 (사이 10) */
+.site-footer__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.site-footer__meta-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.site-footer__social {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-12);
+}
+
+.site-footer__social-link {
+  display: block;
+  color: var(--color-footer-text);
+  --icon-size: 1.125rem; /* 18px */
+}
+
+/* TODO: GitHub·Slack 아이콘 에셋 — docs/assets-request.md 17~18.
+ * 받으면 icon.css에 .icon--github / .icon--slack 을 추가하고 이 임시 네모는 지운다. */
+.site-footer__social-icon {
+  display: block;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border-radius: var(--radius-4);
+  background-color: currentColor;
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    margin-top: 12.125rem; /* 194px (시안 요금제 끝 4280 → 바닥글 4474) */
+    padding-block: var(--space-112);
+  }
+
+  .site-footer__inner {
+    gap: var(--space-96);
+  }
+
+  .site-footer__top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .site-footer__bottom {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  /* 폭 731까지 쓰고, 화면이 좁으면(태블릿) 줄어들어 소셜 아이콘이 오른쪽에 남는다 */
+  .site-footer__legal {
+    flex: 0 1 45.6875rem; /* 731px */
+  }
+
+  /* 시안 데스크톱 RESOURCES 묶음 폭 114 (모바일은 84) → 메뉴 시작 위치를 시안과 맞춘다 */
+  .site-footer__group:last-child {
+    min-width: 7.125rem; /* 114px */
+  }
+
+  /* 저작권 + 약관 링크 한 줄, 사이 23 */
+  .site-footer__meta,
+  .site-footer__meta-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-8) 1.4375rem; /* 23px */
+  }
+}

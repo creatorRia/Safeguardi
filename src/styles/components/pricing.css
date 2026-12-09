@@ -1,0 +1,255 @@
+/*
+ * pricing: 요금제 비교
+ * 출처: docs/sections/pricing.md, 구조 결정은 docs/responsive.md 5번 (A안)
+ *
+ * 0 ~ 767px : 플랜별 카드 .pricing__cards (모바일 시안)
+ * 768px ~   : 비교표 .pricing__table (데스크톱 시안. 태블릿도 표)
+ * 안 쓰는 쪽은 display: none → 화면 읽기 프로그램에서도 빠져 두 번 읽히지 않는다.
+ * 요금 정보를 고칠 때는 index.html의 표와 카드를 함께 고친다.
+ */
+.pricing {
+  /* 앞 섹션(로고)과의 간격 = 이 섹션의 위 여백 (모바일 시안 108) */
+  padding-top: 6.75rem; /* 108px */
+}
+
+.pricing__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem; /* 56px */
+}
+
+/* ── 머리: 작은 제목 + 제목 ── */
+.pricing__header {
+  text-align: center;
+}
+
+.pricing__eyebrow {
+  color: var(--color-eyebrow);
+  font-size: var(--text-base);
+  line-height: var(--text-base-line);
+}
+
+.pricing__title {
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-2xl-line);
+}
+
+/* 모바일: 앞 문장에 이어 쓴다 / 데스크톱: 둘째 줄 */
+.pricing__title-sub {
+  color: var(--color-pricing-sub);
+}
+
+/* ── 체크 표시 ──
+ * TODO: 체크 아이콘 에셋(16 × 11) — docs/assets-request.md 16.
+ *       받으면 icon.css 처럼 mask로 바꾼다. 그동안 테두리 두 줄로 그린 체크를 쓴다. */
+.pricing__check {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1rem; /* 16px */
+  height: 0.6875rem; /* 11px */
+  position: relative;
+}
+
+.pricing__check::before {
+  content: '';
+  position: absolute;
+  left: 0.125rem;
+  top: -0.0625rem;
+  width: 0.75rem;
+  height: 0.375rem;
+  border-left: 2px solid var(--color-pricing-strong);
+  border-bottom: 2px solid var(--color-pricing-strong);
+  transform: rotate(-45deg);
+}
+
+/* ── 플랜 이름 + Plus 태그 (표·카드 공통) ── */
+.pricing__plan-name {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  color: var(--color-pricing-plan);
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-2xl-line);
+}
+
+.pricing__tag {
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-4);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--text-xs-line);
+}
+
+.pricing__plan-desc {
+  color: var(--color-pricing-sub);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm-line);
+  text-align: center;
+}
+
+.pricing__cta {
+  width: 100%;
+}
+
+/* ── 모바일 카드 ── */
+.pricing__table {
+  display: none;
+}
+
+.pricing__cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.pricing__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding: calc(var(--space-20) - 1px); /* 시안 안쪽 20은 테두리 포함 */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-8);
+  background-color: var(--color-bg);
+}
+
+.pricing__card-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding-block: var(--space-16) calc(var(--space-16) - 1px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* 설명 ↔ 버튼 22 (이름 ↔ 설명 8 보다 넓다) */
+.pricing__card-head .pricing__cta {
+  margin-top: 0.875rem; /* 22 - 8 */
+}
+
+.pricing__card-label {
+  color: var(--color-pricing-strong);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-base-line);
+}
+
+.pricing__card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin-top: var(--space-12);
+}
+
+.pricing__card-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-pricing-sub);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm-line);
+}
+
+/* ── 768px 이상: 비교표 ── */
+@media (min-width: 768px) {
+  .pricing {
+    padding-top: 10rem; /* 160px */
+  }
+
+  .pricing__inner {
+    gap: 6.75rem; /* 108px */
+  }
+
+  .pricing__title {
+    max-width: 38.9375rem; /* 623px */
+    margin-inline: auto;
+    font-size: var(--text-4xl);
+    line-height: var(--text-4xl-line);
+  }
+
+  .pricing__title-sub {
+    display: block;
+  }
+
+  .pricing__cards {
+    display: none;
+  }
+
+  .pricing__table {
+    display: table;
+    width: 100%;
+    table-layout: fixed; /* 4열 모두 25% (시안) */
+    border-collapse: separate; /* 줄 배경의 둥근 모서리를 그리려고 collapse 대신 사용 */
+    border-spacing: 0;
+  }
+
+  /* 칸 사이 세로선: 첫 열 빼고 왼쪽에 1px */
+  .pricing__table :is(th, td) + :is(th, td) {
+    border-left: 1px solid var(--color-pricing-line);
+  }
+
+  /* 플랜 머리 1줄: 이름 (위 여백 = (머리 203 - 내용 166) / 2) */
+  .pricing__table thead th {
+    padding: 1.125rem var(--space-8) 0; /* 18px */
+    vertical-align: bottom;
+  }
+
+  /* 플랜 머리 2줄: 설명 + 버튼. 아래 가로선으로 표 머리를 닫는다 */
+  .pricing__table thead tr + tr > * {
+    padding: var(--space-8) var(--space-8) 1.125rem;
+    border-bottom: 1px solid var(--color-pricing-line);
+    border-left: 1px solid var(--color-pricing-line); /* 왼쪽 빈칸이 위 줄에 속해 있어 첫 칸도 선이 필요 */
+    /* 설명 길이가 플랜마다 달라도(태블릿은 더 많이 줄바꿈) 버튼 세 개가 한 줄에 맞게 아래로 붙인다 */
+    vertical-align: bottom;
+  }
+
+  /* 왼쪽 위 빈칸 (두 줄 차지) */
+  .pricing__table thead [rowspan] {
+    border-bottom: 1px solid var(--color-pricing-line);
+  }
+
+  .pricing__table thead .pricing__plan-desc {
+    margin-bottom: 1.375rem; /* 22px */
+  }
+
+  /* 태블릿에서 열이 좁아지면 버튼 글자가 줄바꿈되게 둔다 */
+  .pricing__table .pricing__cta {
+    white-space: normal;
+  }
+
+  /* 기능 줄: 높이 54 = 위아래 16 + 글 22 */
+  .pricing__table tbody :is(th, td) {
+    padding: var(--space-16) var(--space-24);
+    color: var(--color-pricing-sub);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--text-sm-line);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .pricing__table tbody th {
+    text-align: left;
+  }
+
+  /* 짝수 줄 회색 배경, 양 끝만 둥글게 (tr에는 둥근 모서리를 줄 수 없다) */
+  .pricing__table tbody tr:nth-child(even) > * {
+    background-color: var(--color-pricing-stripe);
+  }
+
+  .pricing__table tbody tr:nth-child(even) > :first-child {
+    border-radius: var(--radius-4) 0 0 var(--radius-4);
+  }
+
+  .pricing__table tbody tr:nth-child(even) > :last-child {
+    border-radius: 0 var(--radius-4) var(--radius-4) 0;
+  }
+}

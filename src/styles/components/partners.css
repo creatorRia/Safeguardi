@@ -1,0 +1,90 @@
+/*
+ * partners: 신뢰 기업 로고 섹션
+ * 출처: docs/sections/partners.md, 섹션 간격은 docs/sections/page.md
+ *
+ * 0 ~ 767px    : 로고 한 줄 2개 (모바일 시안)
+ * 768 ~ 1023px : 로고 한 줄 4개 × 3줄 (시안 없음 — docs/responsive.md 결정)
+ * 1024px ~     : 로고 한 줄 6개 × 2줄 (데스크톱 시안)
+ */
+.partners {
+  /* 앞 섹션(기능 소개)과의 간격은 이 섹션의 위 여백으로 준다 (feature.css와 같은 방식) */
+  padding-top: 5.625rem; /* 90px */
+}
+
+.partners__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+/* 시안: 모바일 SF Pro Medium 20/32, 앞부분 회색 + 뒷부분 강조 색 */
+.partners__title {
+  color: var(--color-partners-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-xl-line);
+  text-align: center;
+}
+
+/* 굵기는 그대로, 색만 바꾼다 (시안에서 굵기 차이 없음) */
+.partners__title-strong {
+  color: var(--color-partners-strong);
+  font-weight: inherit;
+}
+
+.partners__list {
+  display: grid;
+  /* 시안 모바일 목록 폭 355가 화면 345보다 넓다 → 칸 폭을 화면에 맞춰 줄인다 */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* 시안 모바일 줄 사이 41 / 8 섞임 → 41로 통일 (docs/sections/partners.md) */
+  gap: 2.5625rem; /* 41px */
+  width: 100%;
+}
+
+/* 로고 칸: 시안 157 × 85 비율 */
+.partners__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 157 / 85;
+}
+
+/* TODO: 로고 그림을 받기 전 임시 글자 (docs/assets-request.md 14~15).
+ * 그림으로 바꾸면 .partners__logo 는 <img>가 되고 아래 글자 스타일은 지운다. */
+.partners__logo {
+  color: var(--color-partners-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (min-width: 768px) {
+  .partners {
+    padding-top: 13.125rem; /* 210px */
+  }
+
+  .partners__inner {
+    gap: var(--space-32);
+  }
+
+  /* 시안 데스크톱: 24/38, 폭 570이라 "from" 뒤에서 줄이 바뀐다 */
+  .partners__title {
+    max-width: 35.625rem; /* 570px */
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl-line);
+  }
+
+  .partners__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .partners__list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-8) 2.5625rem; /* 줄 사이 8, 칸 사이 41 */
+    max-width: 71.6875rem; /* 1147px = 157 × 6 + 41 × 5 */
+  }
+}
