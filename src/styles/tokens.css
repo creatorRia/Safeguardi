@@ -195,9 +195,6 @@
   /* ---- 모서리 반경 ---- */
   --radius-4: 0.25rem; /* 4px, 시안 변수 rounded-4 (버튼) */
   --radius-8: 0.5rem; /* 8px, 요금제 모바일 카드 (시안 값) */
-  --radius-sm: initial; /* TODO: 섹션 작업 때 확인 */
-  --radius-md: initial; /* TODO */
-  --radius-lg: initial; /* TODO */
   --radius-22: 1.375rem; /* 22px, 히어로 로고 카드 (시안 값, 변수 없음) */
   --radius-pill: 100px; /* 시안 변수 rounded-pill (배지) */
   --radius-full: 9999px;
@@ -227,7 +224,9 @@
 
   /* ---- 그림자 ----
    * 시안 이름: shadow-sm, shadow, shadow-md, shadow-lg, shadow-xl, shadow-2xl, shadow-floating
-   * TODO: 세부 값은 섹션에서 실제로 쓰는 것만 확인해서 추가
+   * 지금까지 만든 섹션은 그림자를 쓰지 않는다.
+   * TODO: 히어로 대시보드 이미지(docs/assets-request.md 7~8)를 넣을 때 shadow-floating 값만 확인해서 추가
+   *       (docs/sections/hero.md)
    */
 
   /* ---- 움직임 ---- */
@@ -251,8 +250,6 @@
   --color-brand-dark: var(--palette-secondary-800); /* 시안 Brand color */
 
   --color-bg: var(--palette-white); /* 페이지 배경 (docs/sections/page.md) */
-  --color-bg-subtle: initial; /* TODO: 섹션 구분 배경 */
-  --color-surface: initial; /* TODO: 카드, 표 배경 */
   --color-surface-muted: var(--palette-gray-100); /* 기능 소개 그림 상자 */
   --color-heading: var(--palette-secondary-950); /* 섹션 제목 */
   --color-heading-sub: var(--palette-gray-500); /* 제목 둘째 줄 (36px 큰 글자, 대비 4.83:1) */
@@ -334,10 +331,6 @@
 
     --color-bg: var(--palette-gray-950); /* 시안 다크 페이지 배경 */
 
-    --color-bg-subtle: initial; /* TODO */
-
-    --color-surface: initial; /* TODO */
-
     --color-surface-muted: var(--palette-gray-900);
 
     --color-heading: var(--palette-secondary-50);
@@ -405,10 +398,6 @@
   color-scheme: dark;
 
   --color-bg: var(--palette-gray-950); /* 시안 다크 페이지 배경 */
-
-  --color-bg-subtle: initial; /* TODO */
-
-  --color-surface: initial; /* TODO */
 
   --color-surface-muted: var(--palette-gray-900);
 
