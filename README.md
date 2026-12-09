@@ -7,6 +7,19 @@ Figma Community 공개 시안을 HTML / CSS / 바닐라 JS로 구현한 **시안
 
 > 8개 섹션의 마크업, 스타일(반응형, 라이트/다크), 이미지·아이콘 에셋 적용까지 완성했습니다.
 
+## 스크린샷
+
+첫 화면 기준입니다. 테마는 기기(OS)의 라이트·다크 설정을 따릅니다.
+
+| 데스크톱 라이트 (1440px)                                             | 데스크톱 다크 (1440px)                                            |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| ![데스크톱 라이트 테마 첫 화면](docs/screenshots/desktop-light.webp) | ![데스크톱 다크 테마 첫 화면](docs/screenshots/desktop-dark.webp) |
+
+<p>
+  <img src="docs/screenshots/mobile-light.webp" alt="모바일 라이트 테마 첫 화면 (393px)" width="300" />
+  <img src="docs/screenshots/mobile-dark.webp" alt="모바일 다크 테마 첫 화면 (393px)" width="300" />
+</p>
+
 ## 디자인 출처
 
 - 시안: [UI/UX Project - SafeguardI SAAS Landing Page Design](https://www.figma.com/community/file/1435911763615945194/ui-ux-project-safeguardi-saas-landing-page-design) (Figma Community)
@@ -80,5 +93,3 @@ docs/                시안에서 추출한 토큰·섹션 스펙 기록
 - **요금제는 표와 카드를 따로 마크업**: 좁은 화면에서 표를 억지로 줄이지 않고, 스크린 리더도 각 칸을 "포함/미포함"으로 읽도록 했습니다.
 - **시안끼리 값이 다른 곳은 기록하고 하나로 맞춤**: 라이트/다크·데스크톱/모바일 프레임 사이의 차이와 선택 이유를 docs/sections/에 남겼습니다.
 - **명도 대비 예외도 기록**: AA 기준에 못 미치는 시안 색 2곳은 시안을 따르되, 대비 값과 대안 색을 함께 적었습니다 (docs/sections/pricing.md, docs/sections/footer.md).
-
-<!-- TODO: 에셋 적용 후 데스크톱·모바일, 라이트·다크 스크린샷 추가 -->
