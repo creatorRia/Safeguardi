@@ -14,8 +14,10 @@
   overflow: hidden; /* 화면 밖으로 걸친 로고 카드가 가로 스크롤을 만들지 않게 */
   margin-top: calc(var(--header-height) * -1);
   padding-top: var(--header-height);
-  background-color: var(--color-hero-bg);
-  /* TODO: 빛 번짐·곡선 장식 SVG를 background-image로 얹는다 (docs/assets-request.md 1~3) */
+  /* 빛 번짐 2개 + 곡선 3줄 장식. 바탕색은 테마 토큰이 맡고, SVG에는 장식만 남겼다
+   * (시안 라이트·다크 SVG는 바탕색 한 줄만 달라서 하나로 합쳤다). 아래쪽 곡선이 보이게 아래 기준 */
+  background: url('../../assets/images/hero-decor-mobile.svg') center bottom / cover no-repeat
+    var(--color-hero-bg);
   color: var(--color-on-hero);
   /* 초록 배경 위에서 잘 보이는 포커스 링 (헤더와 같음) */
   --color-focus-ring: var(--color-brand);
@@ -29,7 +31,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* 시안 모바일: 헤더 아래 11px, 프레임 높이 472 → 바닥 여백은 TODO(대시보드 위치 확인 후) */
+  /* 시안 모바일: 헤더 아래 11px, 프레임 높이 472. 아래쪽 68px은 대시보드 그림이 덮는다 */
   min-height: calc(29.5rem - var(--header-height)); /* 472px */
   padding-top: 0.6875rem; /* 11px */
   padding-bottom: var(--space-48);
@@ -78,8 +80,36 @@
   margin-top: var(--space-10);
 }
 
+/* 떠 있는 로고 카드: 데스크톱(1024px~)에서만 보인다 (docs/responsive.md: 문구와 겹치면 숨김) */
+.hero__card {
+  display: none;
+}
+
+/*
+ * 대시보드 화면: 히어로 바로 뒤 형제 요소. 위로 끌어올려 히어로 아래쪽에 걸친다.
+ * 히어로 안에 넣지 않은 이유: 히어로 배경(초록)이 그림 아래쪽까지 늘어나 버린다.
+ * 모바일 시안: 폭 312 (좌 41 / 우 40), 히어로와 68px 겹침
+ */
+.hero-shot {
+  position: relative; /* 히어로 배경 위로 */
+  margin-top: -4.25rem; /* 68px */
+  padding-inline: 2.5625rem; /* 41px */
+}
+
+.hero-shot__img {
+  display: block;
+  width: 100%;
+  max-width: 69.75rem; /* 1116px */
+  height: auto;
+  margin-inline: auto;
+}
+
 /* ---- Tablet 이상: 데스크톱 시안 배치 ---- */
 @media (min-width: 768px) {
+  .hero {
+    background-image: url('../../assets/images/hero-decor-desktop.svg');
+  }
+
   .hero__inner {
     min-height: calc(50.5rem - var(--header-height)); /* 808px */
     padding-top: 3.0625rem; /* 49px: 데스크톱 시안 위 129 - 헤더 80 */
@@ -105,10 +135,51 @@
     align-self: center;
     margin-top: var(--space-20);
   }
+
+  /* 데스크톱 시안: 히어로와 169px 겹침, 그림자 shadow-floating (docs/figma-css/hero-img-product-desktop.css) */
+  .hero-shot {
+    margin-top: -10.5625rem; /* 169px */
+    padding-inline: var(--container-gutter);
+  }
+
+  .hero-shot__img {
+    filter: drop-shadow(var(--shadow-floating));
+  }
 }
 
 @media (min-width: 1024px) {
   .hero__title {
     font-size: var(--headline-hero); /* 80px */
+  }
+
+  /*
+   * 시안 1440 기준 위치를 "화면 가운데에서 얼마나 떨어졌나"로 바꿔 적는다.
+   * 가운데 정렬된 제목과의 거리가 화면 폭과 상관없이 같으므로 겹치지 않는다.
+   * 화면이 좁으면 양 끝 카드는 화면 밖으로 밀려 잘린다 (시안의 Shopify처럼, .hero overflow: hidden).
+   *   AWS     left 101  → 가운데 - 619px, top 357
+   *   OpenAI  left 1192 → 가운데 + 472px, top 224
+   *   Shopify left 1357 → 가운데 + 637px, top 446
+   * 버린 방법: left를 %로 → 1024~1440 사이에서 OpenAI 카드가 제목과 겹친다.
+   */
+  .hero__card {
+    display: block;
+    position: absolute;
+    width: 6.25rem; /* 100px */
+    height: 6.25rem;
+  }
+
+  .hero__card--aws {
+    top: 22.3125rem; /* 357px */
+    left: calc(50% - 38.6875rem); /* -619px */
+  }
+
+  .hero__card--openai {
+    top: 14rem; /* 224px */
+    left: calc(50% + 29.5rem); /* +472px */
+  }
+
+  .hero__card--shopify {
+    top: 27.875rem; /* 446px */
+    left: calc(50% + 39.8125rem); /* +637px */
   }
 }

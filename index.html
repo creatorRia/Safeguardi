@@ -100,16 +100,98 @@
             the help of AI minimizing human error
           </p>
           <a class="button button--primary button--lg hero__cta" href="#pricing">Getting started</a>
-          <!-- TODO: 떠 있는 로고 카드 3개(AWS·OpenAI·Shopify, 장식 alt="") — docs/assets-request.md 4~6 -->
-          <!-- TODO: 대시보드 이미지(<picture>) — docs/assets-request.md 7~8, 위치는 docs/sections/hero.md -->
         </div>
+        <!-- 떠 있는 로고 카드: 장식이라 alt="" (1024px 이상에서만 보임, hero.css) -->
+        <img
+          class="hero__card hero__card--aws"
+          src="/images/hero/card-aws.svg"
+          alt=""
+          width="100"
+          height="100"
+        />
+        <img
+          class="hero__card hero__card--openai"
+          src="/images/hero/card-openai.svg"
+          alt=""
+          width="100"
+          height="100"
+        />
+        <img
+          class="hero__card hero__card--shopify"
+          src="/images/hero/card-shopify.svg"
+          alt=""
+          width="100"
+          height="100"
+        />
       </section>
+
+      <!-- 대시보드 화면: 히어로 아래쪽에 걸쳐 놓인다 (docs/sections/hero.md).
+           첫 화면에 보이므로 lazy를 쓰지 않는다. 라이트·다크 그림 중 하나만 보인다 (utilities.css) -->
+      <div class="hero-shot container">
+        <img
+          class="hero-shot__img theme-light-only"
+          src="/images/hero/dashboard-light-1116.webp"
+          srcset="
+            /images/hero/dashboard-light-624.webp   624w,
+            /images/hero/dashboard-light-1116.webp 1116w,
+            /images/hero/dashboard-light-1674.webp 1674w,
+            /images/hero/dashboard-light-2232.webp 2232w
+          "
+          sizes="(min-width: 1176px) 1116px, (min-width: 768px) calc(100vw - 60px), calc(100vw - 82px)"
+          alt="SafeguardI 대시보드 화면: 거래처(Vendor)별 보안 점수와 라이선스 사용 현황 표"
+          width="1116"
+          height="708"
+          fetchpriority="high"
+        />
+        <img
+          class="hero-shot__img theme-dark-only"
+          src="/images/hero/dashboard-dark-1116.webp"
+          srcset="
+            /images/hero/dashboard-dark-624.webp   624w,
+            /images/hero/dashboard-dark-1116.webp 1116w,
+            /images/hero/dashboard-dark-1674.webp 1674w,
+            /images/hero/dashboard-dark-2232.webp 2232w
+          "
+          sizes="(min-width: 1176px) 1116px, (min-width: 768px) calc(100vw - 60px), calc(100vw - 82px)"
+          alt="SafeguardI 대시보드 화면: 거래처(Vendor)별 보안 점수와 라이선스 사용 현황 표"
+          width="1116"
+          height="708"
+        />
+      </div>
 
       <!-- 기능 소개 1 (docs/sections/feature.md): 데스크톱에서 그림 왼쪽 · 글 오른쪽 -->
       <section class="feature" id="why-us" aria-labelledby="why-us-title">
         <div class="feature__inner container">
-          <!-- TODO: 그림(차트 카드) 이미지 라이트·다크 — docs/assets-request.md 9~10. 그동안 빈 상자 -->
-          <div class="feature__media" aria-hidden="true"></div>
+          <div class="feature__media">
+            <img
+              class="feature__img theme-light-only"
+              src="/images/feature/why-us-light-585.webp"
+              srcset="
+                /images/feature/why-us-light-585.webp   585w,
+                /images/feature/why-us-light-1170.webp 1170w
+              "
+              sizes="(min-width: 1440px) 585px, (min-width: 768px) 42vw, calc(100vw - 48px)"
+              alt="일일 이메일 리포트 안내와 유입 경로별 스캔 데이터 비율(Direct 56%, Referral 36%, Social Media 24%, Twitter 15%) 막대 그래프"
+              width="585"
+              height="522"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              class="feature__img theme-dark-only"
+              src="/images/feature/why-us-dark-585.webp"
+              srcset="
+                /images/feature/why-us-dark-585.webp   585w,
+                /images/feature/why-us-dark-1170.webp 1170w
+              "
+              sizes="(min-width: 1440px) 585px, (min-width: 768px) 42vw, calc(100vw - 48px)"
+              alt="일일 이메일 리포트 안내와 유입 경로별 스캔 데이터 비율(Direct 56%, Referral 36%, Social Media 24%, Twitter 15%) 막대 그래프"
+              width="585"
+              height="522"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
           <div class="feature__body feature__body--split">
             <div class="feature__header">
               <p class="feature__eyebrow">Why Us</p>
@@ -138,8 +220,36 @@
       <!-- 기능 소개 2: 데스크톱에서 글 왼쪽 · 그림 오른쪽 (--reverse) -->
       <section class="feature feature--reverse" id="features" aria-labelledby="features-title">
         <div class="feature__inner container">
-          <!-- TODO: 그림(연결 다이어그램) 이미지 라이트·다크 — docs/assets-request.md 11~12. 그동안 빈 상자 -->
-          <div class="feature__media" aria-hidden="true"></div>
+          <div class="feature__media">
+            <img
+              class="feature__img theme-light-only"
+              src="/images/feature/features-light-585.webp"
+              srcset="
+                /images/feature/features-light-585.webp   585w,
+                /images/feature/features-light-1170.webp 1170w
+              "
+              sizes="(min-width: 1440px) 585px, (min-width: 768px) 42vw, calc(100vw - 48px)"
+              alt="OpenAI 아이콘에서 모바일·데스크톱·웹 아이콘으로 이어지는 연결 구조도"
+              width="585"
+              height="522"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              class="feature__img theme-dark-only"
+              src="/images/feature/features-dark-585.webp"
+              srcset="
+                /images/feature/features-dark-585.webp   585w,
+                /images/feature/features-dark-1170.webp 1170w
+              "
+              sizes="(min-width: 1440px) 585px, (min-width: 768px) 42vw, calc(100vw - 48px)"
+              alt="OpenAI 아이콘에서 모바일·데스크톱·웹 아이콘으로 이어지는 연결 구조도"
+              width="585"
+              height="522"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
           <div class="feature__body">
             <div class="feature__header">
               <p class="feature__eyebrow">Features</p>
@@ -181,21 +291,248 @@
             It has been trusted by a wide range of companies, from
             <strong class="partners__title-strong">startups to established companies.</strong>
           </h2>
-          <!-- TODO: 로고 그림 라이트·다크 — docs/assets-request.md 14~15.
-               받으면 <span>을 <img alt="회사 이름" width="157" height="85" loading="lazy" decoding="async">로 바꾼다 -->
+          <!-- 로고는 라이트·다크 그림이 따로 있어 둘 다 두고 하나만 보인다 (utilities.css) -->
           <ul class="partners__list">
-            <li class="partners__item"><span class="partners__logo">Autodesk</span></li>
-            <li class="partners__item"><span class="partners__logo">Samsung</span></li>
-            <li class="partners__item"><span class="partners__logo">Naver</span></li>
-            <li class="partners__item"><span class="partners__logo">Pandora</span></li>
-            <li class="partners__item"><span class="partners__logo">McKesson</span></li>
-            <li class="partners__item"><span class="partners__logo">Politico</span></li>
-            <li class="partners__item"><span class="partners__logo">Sysco</span></li>
-            <li class="partners__item"><span class="partners__logo">flex</span></li>
-            <li class="partners__item"><span class="partners__logo">Shutterfly</span></li>
-            <li class="partners__item"><span class="partners__logo">havas</span></li>
-            <li class="partners__item"><span class="partners__logo">Cengage</span></li>
-            <li class="partners__item"><span class="partners__logo">Hitachi</span></li>
+            <li class="partners__item">
+              <img
+                class="partners__logo theme-light-only"
+                src="/images/partners/logo-autodesk-light.webp"
+                alt="Autodesk"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="partners__logo theme-dark-only"
+                src="/images/partners/logo-autodesk-dark.webp"
+                alt="Autodesk"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li class="partners__item">
+              <img
+                class="partners__logo theme-light-only"
+                src="/images/partners/logo-samsung-light.webp"
+                alt="Samsung"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="partners__logo theme-dark-only"
+                src="/images/partners/logo-samsung-dark.webp"
+                alt="Samsung"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li class="partners__item">
+              <img
+                class="partners__logo theme-light-only"
+                src="/images/partners/logo-naver-light.webp"
+                alt="Naver"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="partners__logo theme-dark-only"
+                src="/images/partners/logo-naver-dark.webp"
+                alt="Naver"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li class="partners__item">
+              <img
+                class="partners__logo theme-light-only"
+                src="/images/partners/logo-pandora-light.webp"
+                alt="Pandora"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="partners__logo theme-dark-only"
+                src="/images/partners/logo-pandora-dark.webp"
+                alt="Pandora"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li class="partners__item">
+              <img
+                class="partners__logo theme-light-only"
+                src="/images/partners/logo-mckesson-light.webp"
+                alt="McKesson"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="partners__logo theme-dark-only"
+                src="/images/partners/logo-mckesson-dark.webp"
+                alt="McKesson"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li class="partners__item">
+              <img
+                class="partners__logo theme-light-only"
+                src="/images/partners/logo-politico-light.webp"
+                alt="Politico"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="partners__logo theme-dark-only"
+                src="/images/partners/logo-politico-dark.webp"
+                alt="Politico"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li class="partners__item">
+              <img
+                class="partners__logo theme-light-only"
+                src="/images/partners/logo-sysco-light.webp"
+                alt="Sysco"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="partners__logo theme-dark-only"
+                src="/images/partners/logo-sysco-dark.webp"
+                alt="Sysco"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li class="partners__item">
+              <img
+                class="partners__logo theme-light-only"
+                src="/images/partners/logo-flex-light.webp"
+                alt="flex"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="partners__logo theme-dark-only"
+                src="/images/partners/logo-flex-dark.webp"
+                alt="flex"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li class="partners__item">
+              <img
+                class="partners__logo theme-light-only"
+                src="/images/partners/logo-shutterfly-light.webp"
+                alt="Shutterfly"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="partners__logo theme-dark-only"
+                src="/images/partners/logo-shutterfly-dark.webp"
+                alt="Shutterfly"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li class="partners__item">
+              <img
+                class="partners__logo theme-light-only"
+                src="/images/partners/logo-havas-light.webp"
+                alt="havas"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="partners__logo theme-dark-only"
+                src="/images/partners/logo-havas-dark.webp"
+                alt="havas"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li class="partners__item">
+              <img
+                class="partners__logo theme-light-only"
+                src="/images/partners/logo-cengage-light.webp"
+                alt="Cengage"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="partners__logo theme-dark-only"
+                src="/images/partners/logo-cengage-dark.webp"
+                alt="Cengage"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li class="partners__item">
+              <img
+                class="partners__logo theme-light-only"
+                src="/images/partners/logo-hitachi-light.webp"
+                alt="Hitachi"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="partners__logo theme-dark-only"
+                src="/images/partners/logo-hitachi-dark.webp"
+                alt="Hitachi"
+                width="157"
+                height="85"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
           </ul>
         </div>
       </section>
@@ -504,17 +841,16 @@
               affiliation with SafeguardI.
             </p>
           </div>
-          <!-- TODO: GitHub·Slack 아이콘 — docs/assets-request.md 17~18. 그동안 회색 네모 -->
           <ul class="site-footer__social">
             <li>
               <a class="site-footer__social-link" href="#">
-                <span class="site-footer__social-icon" aria-hidden="true"></span>
+                <span class="icon icon--github" aria-hidden="true"></span>
                 <span class="sr-only">GitHub</span>
               </a>
             </li>
             <li>
               <a class="site-footer__social-link" href="#">
-                <span class="site-footer__social-icon" aria-hidden="true"></span>
+                <span class="icon icon--slack" aria-hidden="true"></span>
                 <span class="sr-only">Slack</span>
               </a>
             </li>

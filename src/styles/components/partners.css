@@ -51,13 +51,11 @@
   aspect-ratio: 157 / 85;
 }
 
-/* TODO: 로고 그림을 받기 전 임시 글자 (docs/assets-request.md 14~15).
- * 그림으로 바꾸면 .partners__logo 는 <img>가 되고 아래 글자 스타일은 지운다. */
+/* 로고 그림: 칸을 꽉 채우되 비율 유지 (몇 개는 시안 그림이 314 × 172라 약간 다르다) */
 .partners__logo {
-  color: var(--color-partners-text);
-  font-family: var(--font-heading);
-  font-size: var(--text-xl);
-  font-weight: var(--font-weight-bold);
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 @media (min-width: 768px) {

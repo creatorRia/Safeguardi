@@ -131,14 +131,8 @@
   --icon-size: 1.125rem; /* 18px */
 }
 
-/* TODO: GitHub·Slack 아이콘 에셋 — docs/assets-request.md 17~18.
- * 받으면 icon.css에 .icon--github / .icon--slack 을 추가하고 이 임시 네모는 지운다. */
-.site-footer__social-icon {
+.site-footer__social-link .icon {
   display: block;
-  width: var(--icon-size);
-  height: var(--icon-size);
-  border-radius: var(--radius-4);
-  background-color: currentColor;
 }
 
 @media (min-width: 768px) {

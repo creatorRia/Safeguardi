@@ -37,3 +37,13 @@
   -webkit-mask-image: url('../../assets/icons/chevron-right.svg');
   mask-image: url('../../assets/icons/chevron-right.svg');
 }
+
+.icon--github {
+  -webkit-mask-image: url('../../assets/icons/github.svg');
+  mask-image: url('../../assets/icons/github.svg');
+}
+
+.icon--slack {
+  -webkit-mask-image: url('../../assets/icons/slack.svg');
+  mask-image: url('../../assets/icons/slack.svg');
+}

@@ -1,0 +1,28 @@
+<svg width="1440" height="808" viewBox="0 0 1440 808" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_5380_257)">
+<g filter="url(#filter0_f_5380_257)">
+<path d="M431.893 311.91C541.765 301.588 638.862 380.748 712.089 463.352C780.696 540.746 819.056 640.339 814.659 743.696C810.441 842.857 771.787 946.151 689.213 1001.15C614.986 1050.59 520.987 994.932 431.893 998.649C334.669 1002.7 224.201 1089.03 152.183 1023.55C80.4479 958.337 142.48 840.256 151.46 743.696C159.07 661.855 155.04 580.403 199.803 511.482C257.585 422.515 326.312 321.83 431.893 311.91Z" fill-rule="evenodd" clip-rule="evenodd" fill="#9FE870" fill-opacity="0.27"/>
+</g>
+<g filter="url(#filter1_f_5380_257)">
+<path d="M1076.08 159.751C1163.41 167.706 1252.99 160.779 1323.08 226.135C1403.83 301.432 1492.98 409.662 1477.16 533.737C1461.66 655.288 1325.07 669.768 1255.37 757.016C1185.28 844.752 1172.61 1006.36 1076.08 1035.78C970.239 1068.03 854.302 1001.67 780.64 901.673C709.273 804.789 704.547 665.195 706.263 533.737C707.943 405.143 709.929 258.65 790.097 177.578C867.125 99.6824 977.123 150.735 1076.08 159.751Z" fill-rule="evenodd" clip-rule="evenodd" fill="#9FE870" fill-opacity="0.22"/>
+</g>
+<path d="M1489 614C1489 614 1277 826.5 759 826.5C161 826.5 -66 614 -66 614" stroke="#6E8E54"/>
+<path d="M1489 664C1489 664 1277 876.5 759 876.5C161 876.5 -66 664 -66 664" stroke="#6E8E54"/>
+<path d="M1489 714C1489 714 1277 926.5 759 926.5C161 926.5 -66 714 -66 714" stroke="#6E8E54"/>
+</g>
+<defs>
+<filter id="filter0_f_5380_257" x="-82" y="111" width="1097" height="1137" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="100" result="effect1_foregroundBlur_5380_257"/>
+</filter>
+<filter id="filter1_f_5380_257" x="506" y="-65" width="1173" height="1309" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="100" result="effect1_foregroundBlur_5380_257"/>
+</filter>
+<clipPath id="clip0_5380_257">
+<rect width="1440" height="808" fill="white"/>
+</clipPath>
+</defs>
+</svg>

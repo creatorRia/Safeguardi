@@ -1,0 +1,11 @@
+/* 출처: Figma Mockup 페이지 > Landingpage Safeguardi Desktop(라이트) > --img-product-desktop, Copy as code > CSS, 2026-12-09 */
+/* --img-product-desktop */
+
+position: absolute;
+width: 1116px;
+height: 707.58px;
+left: calc(50% - 1116px/2);
+top: 683px;
+
+/* shadow/shadow-floating */
+filter: drop-shadow(0px 4px 200px rgba(0, 0, 0, 0.09));

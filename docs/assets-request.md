@@ -10,8 +10,24 @@
 ## 받은 것
 
 - [x] 아이콘 7개: arrow-small-right, bookamark, chevron-down, chevron-right, close, menu, warning → `src/assets/icons/`
+- [x] 1~18 전부 (2026-12-09, Figma 데스크톱 앱 화면 제어로 직접 내보냄. MCP 사용 안 함)
 
-## 요청할 것
+| #     | 무엇                         | 받은 파일 → 넣은 곳                                                    | 비고                                                                          |
+| ----- | ---------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| 1~3   | 히어로 배경 장식             | `src/assets/images/hero-decor-{desktop,mobile}.svg`                    | 라이트·다크 SVG가 바탕색 한 줄만 달라서 바탕색을 빼고 하나로 합침 (색은 토큰) |
+| 4~6   | 로고 카드 AWS·OpenAI·Shopify | `public/images/hero/card-*.svg`                                        | 1024px 이상에서만 보임                                                        |
+| 7~8   | 대시보드                     | `public/images/hero/dashboard-{light,dark}-{624,1116,1674,2232}.webp`  | 모바일 시안도 같은 그림(비율 같음)이라 한 벌을 크기별로 씀. 그림자는 CSS      |
+| 9~12  | 기능 소개 그림               | `public/images/feature/{why-us,features}-{light,dark}-{585,1170}.webp` | 다크 Why Us 그림은 문구가 라이트와 다르다(시안 그대로)                        |
+| 13    | 체크 아이콘(원)              | `src/assets/icons/check-circle.svg`                                    | mask로 씀                                                                     |
+| 14~15 | 신뢰 기업 로고 24개          | `public/images/partners/logo-*-{light,dark}.webp`                      |                                                                               |
+| 16    | 요금제 체크                  | `src/assets/icons/check.png`                                           | 시안에서 벡터가 아니라 그림(PNG)이라 PNG 2배를 mask로 씀                      |
+| 17~18 | GitHub·Slack                 | `src/assets/icons/{github,slack}.svg`                                  | `.icon--github`, `.icon--slack`                                               |
+
+## 시안에 없는 것
+
+- 파비콘: 시안 파일에 파비콘(사이트 아이콘)이 없다. 만들지 정하면 `index.html` 8줄 TODO를 바꾼다.
+
+## 요청했던 목록 (기록용)
 
 ### 히어로 (`docs/sections/hero.md`)
 
